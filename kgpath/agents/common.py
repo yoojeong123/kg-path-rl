@@ -53,14 +53,22 @@ def state_dim(vocab_size: int, num_actions: int, max_hops: int) -> int:
     return vocab_size + max_hops * (num_actions + 1) + (max_hops + 1) + num_actions
 
 
-def encode_state(obs: dict, num_actions: int) -> np.ndarray:
+def encode_state(obs: dict, num_actions: int, num_templates: int = 0) -> np.ndarray:
     """관측을 신경망 입력 벡터로 바꾼다.
 
-    [ 질문 bag-of-words | 관계 이력(자리별 one-hot) | 단계(one-hot) | 행동 마스크 ]
+    [ 질문 표현 | 관계 이력(자리별 one-hot) | 단계(one-hot) | 행동 마스크 ]
+
+    질문 표현은 기본이 bag-of-words다. num_templates > 0 이면 템플릿 번호의 one-hot(길이 num_templates + 1,
+    마지막 칸은 학습에 없던 템플릿)을 대신 쓴다. 입력 표현의 효과와 알고리즘의 효과를 나눠 보기 위한 비교용이다.
     """
     history = obs["history"]
     hist = np.zeros((len(history), num_actions + 1), dtype=np.float32)
     hist[np.arange(len(history)), history] = 1.0
     step = np.zeros(len(history) + 1, dtype=np.float32)
     step[obs["step"]] = 1.0
-    return np.concatenate([obs["bow"], hist.ravel(), step, obs["action_mask"].astype(np.float32)])
+    if num_templates:
+        question = np.zeros(num_templates + 1, dtype=np.float32)
+        question[obs["template"]] = 1.0
+    else:
+        question = obs["bow"]
+    return np.concatenate([question, hist.ravel(), step, obs["action_mask"].astype(np.float32)])

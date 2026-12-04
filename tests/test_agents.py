@@ -35,6 +35,28 @@ def test_encode_state_layout():
     assert x[21:].tolist() == [0.0, 1.0, 0.0, 1.0]                        # 행동 마스크
 
 
+def test_encode_state_can_use_a_template_one_hot_instead_of_bag_of_words():
+    x = encode_state(obs_of(template=2, history=(2,), mask=(0, 1, 0, 1)), num_actions=4, num_templates=5)
+    assert len(x) == state_dim(vocab_size=5 + 1, num_actions=4, max_hops=3)
+    assert x[:6].tolist() == [0.0, 0.0, 1.0, 0.0, 0.0, 0.0]               # 템플릿 2번
+    assert x[6:].tolist() == encode_state(obs_of(history=(2,), mask=(0, 1, 0, 1)), num_actions=4)[2:].tolist()
+    unseen = encode_state(obs_of(template=5), num_actions=4, num_templates=5)
+    assert unseen[:6].tolist() == [0.0, 0.0, 0.0, 0.0, 0.0, 1.0]          # 학습에 없던 템플릿은 마지막 칸
+
+
+def test_make_agent_question_option(toy):
+    kg, env = toy
+    templates = len(env.encoder.templates)
+    agent = make_agent("dqn", env, seed=0, question="template")
+    assert agent.num_templates == templates
+    assert agent.q_net[0].in_features == state_dim(templates + 1, env.num_actions, env.max_hops)
+    obs, _ = env.reset(seed=0)
+    assert env.action_mask()[agent.act(obs)] == 1
+    assert make_agent("dqn", env, seed=0).num_templates == 0              # 기본은 bag-of-words
+    with pytest.raises(ValueError):
+        make_agent("reinforce", env, question="template")
+
+
 # ---------------------------------------------------------------- Q-learning
 def test_q_learning_update_matches_hand_calculation():
     agent = QLearningAgent(num_actions=4, alpha=0.5, gamma=0.9, q_init=0.0)

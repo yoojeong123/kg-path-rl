@@ -1,0 +1,478 @@
+{
+ "templates": 23,
+ "questions": 504,
+ "summary": {
+  "q_learning": {
+   "n_runs": 10,
+   "all": [
+    0.047619047619047616,
+    0.0
+   ],
+   "hop1": [
+    0.12834224598930483,
+    0.0
+   ],
+   "hop2": [
+    0.0,
+    0.0
+   ],
+   "hop3": [
+    0.0,
+    0.0
+   ]
+  },
+  "dqn": {
+   "n_runs": 10,
+   "all": [
+    0.859920634920635,
+    0.03501213254204157
+   ],
+   "hop1": [
+    0.9449197860962567,
+    0.046818874278289936
+   ],
+   "hop2": [
+    0.8824742268041238,
+    0.044002366992958696
+   ],
+   "hop3": [
+    0.6951219512195123,
+    0.0976368683720387
+   ]
+  },
+  "reinforce": {
+   "n_runs": 10,
+   "all": [
+    0.8255952380952379,
+    0.04806509090785635
+   ],
+   "hop1": [
+    0.9893048128342243,
+    0.0044172353179553
+   ],
+   "hop2": [
+    0.8974226804123712,
+    0.0627810400199141
+   ],
+   "hop3": [
+    0.46341463414634154,
+    0.14579784618735822
+   ]
+  },
+  "path_search": {
+   "n_runs": 1,
+   "all": [
+    0.5753968253968254,
+    null
+   ],
+   "hop1": [
+    0.8716577540106952,
+    null
+   ],
+   "hop2": [
+    0.44329896907216493,
+    null
+   ],
+   "hop3": [
+    0.3333333333333333,
+    null
+   ]
+  },
+  "path_classifier": {
+   "n_runs": 10,
+   "all": [
+    0.7460317460317462,
+    0.027797540809738886
+   ],
+   "hop1": [
+    0.9101604278074866,
+    0.04434869061993288
+   ],
+   "hop2": [
+    0.6092783505154639,
+    0.029540196627605417
+   ],
+   "hop3": [
+    0.7121951219512196,
+    0.07060470854097459
+   ]
+  }
+ },
+ "per_template": [
+  {
+   "qtype": "movie_to_director",
+   "template": "which person directed the film {e}",
+   "unknown_words": [
+    "person",
+    "film"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.375,
+    "dqn": 0.8208333333333332,
+    "reinforce": 1.0,
+    "path_search": 0.0,
+    "path_classifier": 0.3
+   },
+   "dqn_top_path": "directed_by"
+  },
+  {
+   "qtype": "movie_to_writer",
+   "template": "which person wrote the film {e}",
+   "unknown_words": [
+    "person",
+    "film"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.04166666666666667,
+    "dqn": 0.9541666666666666,
+    "reinforce": 1.0,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "written_by"
+  },
+  {
+   "qtype": "movie_to_actor",
+   "template": "which people starred in the film {e}",
+   "unknown_words": [
+    "people",
+    "film"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.85,
+    "reinforce": 1.0,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "starred_actors"
+  },
+  {
+   "qtype": "movie_to_genre",
+   "template": "the film {e} is of what genre",
+   "unknown_words": [
+    "film"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 1.0,
+    "reinforce": 1.0,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "has_genre"
+  },
+  {
+   "qtype": "movie_to_year",
+   "template": "what year was the film {e} released",
+   "unknown_words": [
+    "film"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.9666666666666666,
+    "reinforce": 1.0,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "release_year"
+  },
+  {
+   "qtype": "director_to_movie",
+   "template": "which films did {e} direct",
+   "unknown_words": [],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.05263157894736842,
+    "dqn": 1.0,
+    "reinforce": 0.9842105263157894,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "directed_by^-1"
+  },
+  {
+   "qtype": "writer_to_movie",
+   "template": "which films did {e} write",
+   "unknown_words": [],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.29166666666666663,
+    "dqn": 0.9791666666666667,
+    "reinforce": 0.9291666666666666,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "written_by^-1"
+  },
+  {
+   "qtype": "actor_to_movie",
+   "template": "which films did {e} star in",
+   "unknown_words": [],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.25,
+    "dqn": 1.0,
+    "reinforce": 1.0,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "starred_actors^-1"
+  },
+  {
+   "qtype": "director_to_movie_to_actor",
+   "template": "which actors starred in the films that {e} directed",
+   "unknown_words": [
+    "that"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.8526315789473683,
+    "reinforce": 0.9157894736842106,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "directed_by^-1 > starred_actors"
+  },
+  {
+   "qtype": "director_to_movie_to_genre",
+   "template": "the films that {e} directed are of what genres",
+   "unknown_words": [
+    "that"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.8315789473684209,
+    "reinforce": 0.9789473684210528,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "directed_by^-1 > has_genre"
+  },
+  {
+   "qtype": "director_to_movie_to_year",
+   "template": "what years were the films that {e} directed released",
+   "unknown_words": [
+    "that"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.9842105263157894,
+    "reinforce": 0.9894736842105264,
+    "path_search": 0.0,
+    "path_classifier": 0.8
+   },
+   "dqn_top_path": "directed_by^-1 > release_year"
+  },
+  {
+   "qtype": "actor_to_movie_to_director",
+   "template": "which directors directed the films that {e} starred in",
+   "unknown_words": [
+    "that"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.7166666666666666,
+    "reinforce": 0.5791666666666666,
+    "path_search": 0.0,
+    "path_classifier": 0.0
+   },
+   "dqn_top_path": "starred_actors^-1 > directed_by"
+  },
+  {
+   "qtype": "actor_to_movie_to_genre",
+   "template": "the films that {e} starred in are of what genres",
+   "unknown_words": [
+    "that"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 1.0,
+    "reinforce": 0.8,
+    "path_search": 1.0,
+    "path_classifier": 0.0
+   },
+   "dqn_top_path": "starred_actors^-1 > has_genre"
+  },
+  {
+   "qtype": "actor_to_movie_to_year",
+   "template": "what years were the films that {e} starred in released",
+   "unknown_words": [
+    "that"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.9875,
+    "reinforce": 0.95,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "starred_actors^-1 > release_year"
+  },
+  {
+   "qtype": "actor_to_movie_to_actor",
+   "template": "which actors starred in the films that {e} starred in",
+   "unknown_words": [
+    "that"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.8625,
+    "reinforce": 1.0,
+    "path_search": 0.0,
+    "path_classifier": 0.0
+   },
+   "dqn_top_path": "starred_actors^-1 > starred_actors"
+  },
+  {
+   "qtype": "movie_to_director_to_movie",
+   "template": "which other films share a director with {e}",
+   "unknown_words": [
+    "share",
+    "a"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.6411764705882353,
+    "reinforce": 0.9058823529411765,
+    "path_search": 0.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "directed_by > directed_by^-1"
+  },
+  {
+   "qtype": "movie_to_actor_to_movie",
+   "template": "which other films share actors with {e}",
+   "unknown_words": [
+    "share"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 1.0,
+    "reinforce": 1.0,
+    "path_search": 0.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "starred_actors > starred_actors^-1"
+  },
+  {
+   "qtype": "movie_to_director_to_movie_to_actor",
+   "template": "which actors starred in other films that share a director with {e}",
+   "unknown_words": [
+    "that",
+    "share",
+    "a"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.0058823529411764705,
+    "reinforce": 0.0,
+    "path_search": 1.0,
+    "path_classifier": 0.0
+   },
+   "dqn_top_path": "starred_actors > starred_actors^-1"
+  },
+  {
+   "qtype": "movie_to_director_to_movie_to_genre",
+   "template": "other films that share a director with {e} are of what genres",
+   "unknown_words": [
+    "that",
+    "share",
+    "a"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.31764705882352934,
+    "reinforce": 0.5647058823529412,
+    "path_search": 0.0,
+    "path_classifier": 0.7176470588235293
+   },
+   "dqn_top_path": "starred_actors > starred_actors^-1 > has_genre"
+  },
+  {
+   "qtype": "movie_to_director_to_movie_to_year",
+   "template": "what years were other films that share a director with {e} released",
+   "unknown_words": [
+    "that",
+    "share",
+    "a"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.7529411764705882,
+    "reinforce": 0.3882352941176471,
+    "path_search": 0.0,
+    "path_classifier": 0.2
+   },
+   "dqn_top_path": "directed_by > directed_by^-1 > release_year"
+  },
+  {
+   "qtype": "movie_to_actor_to_movie_to_director",
+   "template": "which directors directed other films that share actors with {e}",
+   "unknown_words": [
+    "that",
+    "share"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 0.8,
+    "reinforce": 0.0,
+    "path_search": 0.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "starred_actors > starred_actors^-1 > directed_by"
+  },
+  {
+   "qtype": "movie_to_actor_to_movie_to_genre",
+   "template": "other films that share actors with {e} are of what genres",
+   "unknown_words": [
+    "that",
+    "share"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 1.0,
+    "reinforce": 0.7,
+    "path_search": 0.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "starred_actors > starred_actors^-1 > has_genre"
+  },
+  {
+   "qtype": "movie_to_actor_to_movie_to_year",
+   "template": "what years were other films that share actors with {e} released",
+   "unknown_words": [
+    "that",
+    "share"
+   ],
+   "seen_in_training": false,
+   "exact": {
+    "q_learning": 0.0,
+    "dqn": 1.0,
+    "reinforce": 1.0,
+    "path_search": 1.0,
+    "path_classifier": 1.0
+   },
+   "dqn_top_path": "starred_actors > starred_actors^-1 > release_year"
+  }
+ ]
+}

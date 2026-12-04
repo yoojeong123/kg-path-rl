@@ -1,0 +1,28 @@
+# 추가 새 표현 23개 (질문 유형마다 1개). 형식: 질문 유형 이름<TAB>템플릿 ({e} 는 토픽 자리)
+# 학습에 쓴 템플릿(유형당 3개)과 test_new 템플릿(유형당 1개)과 겹치지 않는 문장이다.
+# 이 파일의 문장은 AI(Claude)가 썼다. 직접 쓴 문장으로 평가하려면 같은 형식의 파일을 만들어
+#   python scripts/eval_phrasings.py <파일>
+# 을 실행한다. 유형별 정답 경로와 기존 템플릿은 results/tables/question_types.md 에 있다.
+movie_to_director	tell me who directed the movie {e}
+movie_to_writer	tell me who wrote the movie {e}
+movie_to_actor	who acted in the movie {e}
+movie_to_genre	what kind of genre is the movie {e}
+movie_to_year	in what year did the movie {e} come out
+director_to_movie	what movies has {e} directed
+writer_to_movie	what movies has {e} written
+actor_to_movie	what movies has {e} acted in
+director_to_movie_to_actor	which actors were in the movies that {e} directed
+director_to_movie_to_genre	what genres are the movies that {e} directed
+director_to_movie_to_year	in what years did the movies directed by {e} come out
+actor_to_movie_to_director	who were the directors of the movies that {e} acted in
+actor_to_movie_to_genre	what genres are the movies that {e} acted in
+actor_to_movie_to_year	in what years did the movies starring {e} come out
+actor_to_movie_to_actor	which actors have appeared in a movie with {e}
+movie_to_director_to_movie	what else did the director of {e} direct
+movie_to_actor_to_movie	what else did the actors of {e} star in
+movie_to_director_to_movie_to_actor	who acted in the other movies made by the director of {e}
+movie_to_director_to_movie_to_genre	what genres are the other movies made by the director of {e}
+movie_to_director_to_movie_to_year	in what years did the other movies by the director of {e} come out
+movie_to_actor_to_movie_to_director	who were the directors of the other movies that the actors of {e} appeared in
+movie_to_actor_to_movie_to_genre	what genres are the other movies that the actors of {e} appeared in
+movie_to_actor_to_movie_to_year	in what years did the other movies with the actors of {e} come out

@@ -443,6 +443,138 @@ def q_value_example(data) -> dict:
     return {"template": template, "q": {a: float(q0[data.kg.action_id[a]]) for a in actions}}
 
 
+# ============================================================ 추가 검증 (기준선, 입력 표현, 검정, 미학습 토픽)
+def seed_values(runs: list[dict], split: str = "test", scope: str = "all", metric: str = "exact") -> list[float]:
+    return [r[split]["summary"][scope][metric] for r in runs]
+
+
+def welch(a: list[float], b: list[float]) -> dict:
+    """두 조건의 시드별 값에 대한 Welch t-검정(양측). diff는 평균 차이(a - b). 두 쪽 모두 분산이 0이면 p는 None."""
+    out = {"diff": float(np.mean(a) - np.mean(b)), "n": [len(a), len(b)], "t": None, "p": None}
+    if np.std(a) > 0 or np.std(b) > 0:
+        t, p = stats.ttest_ind(a, b, equal_var=False)
+        out["t"], out["p"] = float(t), float(p)
+    return out
+
+
+def p_text(p: float | None) -> str:
+    if p is None:
+        return "–"
+    return "< 0.001" if p < 0.001 else f"{p:.3f}"
+
+
+def unseen_topic_subset(data) -> dict:
+    """test 질문을 토픽 엔티티가 학습 질문의 토픽으로 쓰였는지에 따라 둘로 나눠 main 모델의 정답률을 비교한다.
+
+    데이터 분할은 (질문 유형, 토픽) 쌍 단위라서, test 질문의 토픽이 다른 유형의 학습 질문에는 나올 수 있다.
+    '학습에서 토픽으로 한 번도 쓰이지 않은 엔티티'만 모은 부분집합에서도 성능이 같은지 확인한다.
+    """
+    from kgpath.agents import make_agent
+    from kgpath.evaluate import run_episode
+    from kgpath.train import MODEL_FILE
+
+    train_topics = {q.topic for q in data.questions["train"]}
+    out: dict = {"train_topics": len(train_topics)}
+    for split in ("test", "test_new"):
+        env = data.make_env(split)
+        unseen = np.array([q.topic not in train_topics for q in env.questions])
+        result = {"n_unseen": int(unseen.sum()), "n_seen": int((~unseen).sum()),
+                  "unseen_topics": len({q.topic for q in env.questions if q.topic not in train_topics})}
+        for algo in ALGOS:
+            per_seed = {"unseen": [], "seen": []}
+            for run_dir in sorted((RUNS / "main" / algo).glob("seed*"), key=lambda p: int(p.name[4:])):
+                agent = make_agent(algo, env)
+                agent.load(run_dir / MODEL_FILE[algo])
+                exact = np.array([run_episode(agent, env, i)["exact"] for i in range(len(env.questions))])
+                per_seed["unseen"].append(float(exact[unseen].mean()))
+                per_seed["seen"].append(float(exact[~unseen].mean()))
+            result[algo] = {k: mean_ci(v) for k, v in per_seed.items()}
+        out[split] = result
+    return out
+
+
+def question_type_table() -> list[list[str]]:
+    """질문 유형마다 정답 경로와 템플릿을 한눈에 보는 표. 템플릿의 뜻이 경로와 맞는지 사람이 검토하기 위한 것."""
+    rows = []
+    for t in QUESTION_TYPES:
+        seen = "<br>".join(x.replace("{e}", "[E]") for x in t.templates[:-1])
+        rows.append([t.name.replace("_to_", " → "), " > ".join(t.path), seen, t.templates[-1].replace("{e}", "[E]")])
+    return rows
+
+
+def extra_validation(data, summary: dict, main_runs: dict[str, list[dict]]) -> None:
+    seeds = range(1, 6)
+    # ---- 5) 강화학습을 쓰지 않는 기준선
+    base_runs = {name: load("baselines", name) for name in ("path_search", "path_classifier")}
+    summary["baselines"] = {}
+    for name, runs in base_runs.items():
+        s = describe(runs)
+        s["fit_time"] = mean_ci([r["fit_time_sec"] for r in runs])
+        s["info"] = runs[0]["info"]
+        summary["baselines"][name] = s
+    label = {"random": "무작위 정책", "path_search": "전수 탐색 + 템플릿 매칭 (비RL)",
+             "path_classifier": "경로 분류기 (지도학습)", **{a: LABEL[a] + " (RL)" for a in ALGOS}}
+    supervision = {"random": "–", "path_search": "정답 집합", "path_classifier": "정답 경로 라벨",
+                   **{a: "정답 집합 (보상)" for a in ALGOS}}
+    rows = []
+    for name in ("random", "path_search", "path_classifier") + ALGOS:
+        s = summary["baselines"][name] if name in summary["baselines"] else summary["main"][name]
+        seconds = s.get("fit_time") or s.get("train_time")
+        rows.append([label[name], supervision[name], str(s["n"])]
+                    + [fmt(s["test"]["all"][m]) for m in ("exact", "f1", "path_acc")]
+                    + [fmt(s["test_new"][k]["exact"]) for k in ("all", "hop1", "hop2", "hop3")]
+                    + [fmt(seconds, pct=False) if seconds else "–"])
+    write_table("baselines", ["방법", "학습에 쓰는 감독 신호", "시드 수", "test EM", "test F1", "경로 정확도", "새 표현 EM",
+                              "새 표현 1홉", "새 표현 2홉", "새 표현 3홉", "학습 시간(초)"], rows)
+
+    # ---- 6) 입력 표현: 같은 DQN에 템플릿 번호 one-hot을 준 경우
+    summary["representation"] = {"dqn-template": describe(load("representation", "dqn-template"))}
+    rep = {"Q-learning | 템플릿 번호 (표)": summary["main"]["q_learning"],
+           "DQN | 템플릿 번호 one-hot": summary["representation"]["dqn-template"],
+           "DQN | bag-of-words (기본)": summary["main"]["dqn"],
+           "REINFORCE | bag-of-words (기본)": summary["main"]["reinforce"]}
+    rows = [name.split(" | ") + [fmt(s["test"]["all"]["exact"]), fmt(s["test"]["all"]["path_acc"]),
+                                fmt(s["test_new"]["all"]["exact"]), reach_text(s, with_ci=True)]
+            for name, s in rep.items()]
+    write_table("representation", ["알고리즘", "질문 표현", "test EM", "경로 정확도", "새 표현 EM",
+                                   f"valid EM {THRESHOLD:.0%} 도달 에피소드"], rows)
+
+    # ---- 7) 평균 차이의 Welch t-검정 (시드별 값, 양측, 다중 비교 보정 없음)
+    rep_runs = load("representation", "dqn-template")
+    tests = [("DQN − REINFORCE", "test EM", seed_values(main_runs["dqn"]), seed_values(main_runs["reinforce"])),
+             ("DQN − REINFORCE", "새 표현 EM", seed_values(main_runs["dqn"], "test_new"),
+              seed_values(main_runs["reinforce"], "test_new")),
+             ("DQN − Q-learning", "test EM", seed_values(main_runs["dqn"]), seed_values(main_runs["q_learning"])),
+             ("DQN(템플릿 one-hot) − Q-learning", "test EM", seed_values(rep_runs), seed_values(main_runs["q_learning"])),
+             ("DQN(템플릿 one-hot) − DQN(bag-of-words)", "test EM", seed_values(rep_runs), seed_values(main_runs["dqn"])),
+             ("DQN − 경로 분류기", "새 표현 EM", seed_values(main_runs["dqn"], "test_new"),
+              seed_values(base_runs["path_classifier"], "test_new"))]
+    for algo in ALGOS:
+        tests.append((f"{LABEL[algo]}: F1 보상 − Exact 보상", "test EM", seed_values(load("main", algo, seeds)),
+                      seed_values(load("reward", f"{algo}-exact"))))
+    tests.append(("DQN 학습률 0.0003 − 0.003", "새 표현 EM", seed_values(load("dqn_lr", "lr=0.0003"), "test_new"),
+                  seed_values(load("dqn_lr", "lr=0.003"), "test_new")))
+    summary["significance"] = [{"comparison": c, "metric": m} | welch(a, b) for c, m, a, b in tests]
+    rows = [[t["comparison"], t["metric"], f"{t['n'][0]} / {t['n'][1]}", f"{t['diff'] * 100:+.1f}",
+             "–" if t["p"] is None else f"{t['t']:.2f}", p_text(t["p"])] for t in summary["significance"]]
+    write_table("significance", ["비교 (앞 − 뒤)", "지표", "시드 수", "평균 차이(%p)", "t", "p (양측)"], rows)
+
+    # ---- 8) 학습에서 토픽으로 쓰이지 않은 엔티티만 모은 부분집합
+    summary["unseen_topics"] = unseen_topic_subset(data)
+    rows = []
+    for split, name in (("test", "기존 표현 (test)"), ("test_new", "새 표현 (test_new)")):
+        u = summary["unseen_topics"][split]
+        for algo in ALGOS:
+            rows.append([name, LABEL[algo], f"{fmt(u[algo]['unseen'])} (n={u['n_unseen']})",
+                         f"{fmt(u[algo]['seen'])} (n={u['n_seen']})"])
+    write_table("unseen_topics", ["질문 세트", "알고리즘", "토픽이 학습에 없던 질문의 EM",
+                                  "토픽이 다른 유형의 학습 질문에 있던 질문의 EM"], rows)
+
+    # ---- 9) 질문 유형·정답 경로·템플릿 목록 (사람이 뜻을 검토하기 위한 표)
+    write_table("question_types", ["질문 유형", "정답 경로", "학습·평가용 템플릿", "새 표현 템플릿 (test_new)"],
+                question_type_table())
+
+
 # ============================================================ main
 def main() -> None:
     TABLES.mkdir(parents=True, exist_ok=True)
@@ -559,9 +691,11 @@ def main() -> None:
                 rows)
 
     summary["example"] = fig_path_example(data)
+    extra_validation(data, summary, main_runs)
     (ROOT / "results" / "summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False, allow_nan=False),
                                                    encoding="utf-8")
-    for name in ("main", "reward_design", "hyperparameters", "gamma", "path_errors"):
+    for name in ("main", "reward_design", "hyperparameters", "gamma", "path_errors", "baselines", "representation",
+                 "significance", "unseen_topics"):
         print(f"\n## {name}\n" + (TABLES / f"{name}.md").read_text())
 
 
