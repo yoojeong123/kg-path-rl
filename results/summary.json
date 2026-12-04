@@ -1,0 +1,8383 @@
+{
+ "threshold": 0.95,
+ "data": {
+  "movies": 148,
+  "entities": 762,
+  "triples": 1241,
+  "triples_by_relation": {
+   "directed_by": 159,
+   "has_genre": 195,
+   "release_year": 148,
+   "starred_actors": 477,
+   "written_by": 262
+  },
+  "questions": {
+   "train": {
+    "total": 1768,
+    "hop1": 654,
+    "hop2": 679,
+    "hop3": 435
+   },
+   "valid": {
+    "total": 252,
+    "hop1": 93,
+    "hop2": 96,
+    "hop3": 63
+   },
+   "test": {
+    "total": 504,
+    "hop1": 187,
+    "hop2": 194,
+    "hop3": 123
+   },
+   "test_new": {
+    "total": 504,
+    "hop1": 187,
+    "hop2": 194,
+    "hop3": 123
+   }
+  },
+  "question_types": 23,
+  "train_templates": 69,
+  "vocab": 46,
+  "num_actions": 11,
+  "entities_by_type": {
+   "movie": 148,
+   "person": 531,
+   "genre": 17,
+   "year": 66
+  },
+  "state_dim": 97,
+  "movies_director_is_writer": 31,
+  "paths_per_question": {
+   "hop1": 25.02673796791444,
+   "hop2": 17.489690721649485,
+   "hop3": 34.21951219512195,
+   "all": 24.36904761904762
+  },
+  "multi_answer_share": 0.5813492063492064,
+  "examples": {
+   "hop1": {
+    "text": "who wrote [Rio Grande]",
+    "path": [
+     "written_by"
+    ],
+    "answers": [
+     "James Kevin McGuinness",
+     "James Warner Bellah"
+    ]
+   },
+   "hop2": {
+    "text": "who are the actors of the movies directed by [John Sturges]",
+    "path": [
+     "directed_by^-1",
+     "starred_actors"
+    ],
+    "answers": [
+     "Clint Eastwood",
+     "Robert Duvall"
+    ]
+   },
+   "hop3": {
+    "text": "who are the actors of the other movies directed by the director of [Operation Mad Ball]",
+    "path": [
+     "directed_by",
+     "directed_by^-1",
+     "starred_actors"
+    ],
+    "answers": [
+     "Fred Astaire",
+     "Jack Lemmon",
+     "Kim Novak"
+    ]
+   }
+  }
+ },
+ "main": {
+  "random": {
+   "n": 10,
+   "valid": {
+    "all": {
+     "exact": [
+      0.07896825396825397,
+      0.009120293942194355
+     ],
+     "f1": [
+      0.10481920963240891,
+      0.00799700770584127
+     ],
+     "path_acc": [
+      0.06626984126984126,
+      0.009561231853645219
+     ],
+     "path_len": [
+      2.0392857142857137,
+      0.04814582316595304
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.14623655913978498,
+      0.027183271731886016
+     ],
+     "f1": [
+      0.18944708811078642,
+      0.027081735347247185
+     ],
+     "path_acc": [
+      0.1150537634408602,
+      0.016236437950875343
+     ],
+     "path_len": [
+      2.016129032258065,
+      0.06639233790849468
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.05520833333333334,
+      0.019573842364761056
+     ],
+     "f1": [
+      0.05814410910252695,
+      0.01970144758143079
+     ],
+     "path_acc": [
+      0.053125,
+      0.02091478497564649
+     ],
+     "path_len": [
+      2.146875,
+      0.07185666721324357
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.015873015873015872,
+      0.011969085517450817
+     ],
+     "f1": [
+      0.0510163041146242,
+      0.0146224040432668
+     ],
+     "path_acc": [
+      0.014285714285714285,
+      0.011291612693960297
+     ],
+     "path_len": [
+      1.9095238095238094,
+      0.08344950799681274
+     ]
+    }
+   },
+   "test": {
+    "all": {
+     "exact": [
+      0.0865079365079365,
+      0.007779905586343032
+     ],
+     "f1": [
+      0.10981106462894577,
+      0.008751372118525749
+     ],
+     "path_acc": [
+      0.07103174603174604,
+      0.008769958950109166
+     ],
+     "path_len": [
+      2.043849206349206,
+      0.012912786489537597
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.14973262032085563,
+      0.01856640600899162
+     ],
+     "f1": [
+      0.18947023940201574,
+      0.021420783312206884
+     ],
+     "path_acc": [
+      0.11336898395721925,
+      0.015596448289560135
+     ],
+     "path_len": [
+      1.9770053475935832,
+      0.03454916255830495
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.06494845360824743,
+      0.013709132680560824
+     ],
+     "f1": [
+      0.06815598878748322,
+      0.0145554621831484
+     ],
+     "path_acc": [
+      0.06082474226804123,
+      0.0143129658228852
+     ],
+     "path_len": [
+      2.191237113402062,
+      0.035173470791197405
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.024390243902439025,
+      0.009093011668464315
+     ],
+     "f1": [
+      0.05440308926861774,
+      0.011447340765265088
+     ],
+     "path_acc": [
+      0.02276422764227642,
+      0.009417863887283438
+     ],
+     "path_len": [
+      1.9130081300813007,
+      0.03041250650488742
+     ]
+    }
+   },
+   "test_new": {
+    "all": {
+     "exact": [
+      0.0865079365079365,
+      0.007779905586343032
+     ],
+     "f1": [
+      0.10981106462894577,
+      0.008751372118525749
+     ],
+     "path_acc": [
+      0.07103174603174604,
+      0.008769958950109166
+     ],
+     "path_len": [
+      2.043849206349206,
+      0.012912786489537597
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.14973262032085563,
+      0.01856640600899162
+     ],
+     "f1": [
+      0.18947023940201574,
+      0.021420783312206884
+     ],
+     "path_acc": [
+      0.11336898395721925,
+      0.015596448289560135
+     ],
+     "path_len": [
+      1.9770053475935832,
+      0.03454916255830495
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.06494845360824743,
+      0.013709132680560824
+     ],
+     "f1": [
+      0.06815598878748322,
+      0.0145554621831484
+     ],
+     "path_acc": [
+      0.06082474226804123,
+      0.0143129658228852
+     ],
+     "path_len": [
+      2.191237113402062,
+      0.035173470791197405
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.024390243902439025,
+      0.009093011668464315
+     ],
+     "f1": [
+      0.05440308926861774,
+      0.011447340765265088
+     ],
+     "path_acc": [
+      0.02276422764227642,
+      0.009417863887283438
+     ],
+     "path_len": [
+      1.9130081300813007,
+      0.03041250650488742
+     ]
+    }
+   }
+  },
+  "q_learning": {
+   "n": 10,
+   "valid": {
+    "all": {
+     "exact": [
+      0.9765873015873016,
+      0.0020945899655538855
+     ],
+     "f1": [
+      0.9777532863497778,
+      0.0022531963890318626
+     ],
+     "path_acc": [
+      0.965079365079365,
+      0.002608601710858208
+     ],
+     "path_len": [
+      1.8984126984126983,
+      0.0014659076102745182
+     ]
+    },
+    "hop1": {
+     "exact": [
+      1.0,
+      0.0
+     ],
+     "f1": [
+      1.0,
+      0.0
+     ],
+     "path_acc": [
+      1.0,
+      0.0
+     ],
+     "path_len": [
+      1.0,
+      0.0
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.953125,
+      0.003927356185413578
+     ],
+     "f1": [
+      0.953125,
+      0.003927356185413578
+     ],
+     "path_acc": [
+      0.9229166666666668,
+      0.0038480074769706514
+     ],
+     "path_len": [
+      2.0458333333333334,
+      0.003848007476970734
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.9777777777777779,
+      0.009575268413960648
+     ],
+     "f1": [
+      0.9824417168276817,
+      0.00906508118745565
+     ],
+     "path_acc": [
+      0.9777777777777779,
+      0.009575268413960648
+     ],
+     "path_len": [
+      3.0,
+      0.0
+     ]
+    }
+   },
+   "test": {
+    "all": {
+     "exact": [
+      0.9577380952380953,
+      0.002224165601811984
+     ],
+     "f1": [
+      0.9620104218843715,
+      0.0030424034500738965
+     ],
+     "path_acc": [
+      0.9400793650793651,
+      0.001744779046938626
+     ],
+     "path_len": [
+      1.9105158730158731,
+      0.003631019910633486
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.9679144385026739,
+      0.003606657534263718
+     ],
+     "f1": [
+      0.9679144385026739,
+      0.003606657534263718
+     ],
+     "path_acc": [
+      0.9518716577540107,
+      0.003606657534263718
+     ],
+     "path_len": [
+      1.0513368983957219,
+      0.006298756594507902
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.9231958762886598,
+      0.005881898564355956
+     ],
+     "f1": [
+      0.9340525453927514,
+      0.007309883476359519
+     ],
+     "path_acc": [
+      0.8927835051546392,
+      0.0015547471909265957
+     ],
+     "path_len": [
+      2.0479381443298967,
+      0.007783447058924815
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.9967479674796748,
+      0.003003322908855137
+     ],
+     "f1": [
+      0.9971305595408895,
+      0.002765261134004554
+     ],
+     "path_acc": [
+      0.9967479674796748,
+      0.003003322908855137
+     ],
+     "path_len": [
+      3.0,
+      0.0
+     ]
+    }
+   },
+   "test_new": {
+    "all": {
+     "exact": [
+      0.047619047619047616,
+      0.0
+     ],
+     "f1": [
+      0.08614053241534668,
+      0.0
+     ],
+     "path_acc": [
+      0.0,
+      0.0
+     ],
+     "path_len": [
+      2.6845238095238093,
+      0.0
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.12834224598930483,
+      0.0
+     ],
+     "f1": [
+      0.21151282746123892,
+      2.092915806216071e-17
+     ],
+     "path_acc": [
+      0.0,
+      0.0
+     ],
+     "path_len": [
+      2.614973262032085,
+      3.3486652899457137e-16
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.0,
+      0.0
+     ],
+     "f1": [
+      0.0,
+      0.0
+     ],
+     "path_acc": [
+      0.0,
+      0.0
+     ],
+     "path_len": [
+      2.6752577319587627,
+      0.0
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.0,
+      0.0
+     ],
+     "f1": [
+      0.03139780164295165,
+      5.232289515540178e-18
+     ],
+     "path_acc": [
+      0.0,
+      0.0
+     ],
+     "path_len": [
+      2.8048780487804876,
+      0.0
+     ]
+    }
+   },
+   "train_time": [
+    2.544232201576233,
+    0.06533070978958634
+   ],
+   "to_threshold": {
+    "reached": 10,
+    "mean_ci": [
+     10450.0,
+     724.2436678997756
+    ]
+   }
+  },
+  "dqn": {
+   "n": 10,
+   "valid": {
+    "all": {
+     "exact": [
+      0.9952380952380953,
+      0.006528365409266342
+     ],
+     "f1": [
+      0.9973548673548673,
+      0.0034648529207583203
+     ],
+     "path_acc": [
+      0.9900793650793652,
+      0.010300543815346602
+     ],
+     "path_len": [
+      1.8861111111111106,
+      0.011669858379514555
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.9946236559139784,
+      0.012162135283861305
+     ],
+     "f1": [
+      0.9976344086021506,
+      0.0053513395248989595
+     ],
+     "path_acc": [
+      0.99247311827957,
+      0.01702698939740585
+     ],
+     "path_len": [
+      1.013978494623656,
+      0.03162155173803944
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.9989583333333334,
+      0.0023564137112481215
+     ],
+     "f1": [
+      0.9989583333333334,
+      0.0023564137112481215
+     ],
+     "path_acc": [
+      0.9875,
+      0.00981053260676208
+     ],
+     "path_len": [
+      2.0,
+      0.0
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.9904761904761905,
+      0.021544353931411474
+     ],
+     "f1": [
+      0.9944988344988346,
+      0.012444500942199926
+     ],
+     "path_acc": [
+      0.9904761904761905,
+      0.021544353931411474
+     ],
+     "path_len": [
+      3.0,
+      0.0
+     ]
+    }
+   },
+   "test": {
+    "all": {
+     "exact": [
+      0.9952380952380953,
+      0.003969696574506102
+     ],
+     "f1": [
+      0.997972223077265,
+      0.0019734368139325566
+     ],
+     "path_acc": [
+      0.9898809523809525,
+      0.006739256815059665
+     ],
+     "path_len": [
+      1.8759920634920637,
+      0.006732610603566061
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.9962566844919787,
+      0.003629129138178931
+     ],
+     "f1": [
+      0.9981860123728635,
+      0.002396638841010476
+     ],
+     "path_acc": [
+      0.9893048128342246,
+      0.0105151232917365
+     ],
+     "path_len": [
+      1.0080213903743316,
+      0.018145645690894715
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.993298969072165,
+      0.0055105864273149565
+     ],
+     "f1": [
+      0.9977030701257504,
+      0.0020634422011545877
+     ],
+     "path_acc": [
+      0.98659793814433,
+      0.008897447477056765
+     ],
+     "path_len": [
+      2.0,
+      0.0
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.9967479674796749,
+      0.007356608659506347
+     ],
+     "f1": [
+      0.9980717114863455,
+      0.004362091673104723
+     ],
+     "path_acc": [
+      0.9959349593495934,
+      0.009195760824382946
+     ],
+     "path_len": [
+      3.0,
+      0.0
+     ]
+    }
+   },
+   "test_new": {
+    "all": {
+     "exact": [
+      0.859920634920635,
+      0.03501213254204157
+     ],
+     "f1": [
+      0.87928722799723,
+      0.033384314070439326
+     ],
+     "path_acc": [
+      0.8236111111111111,
+      0.04533291139734498
+     ],
+     "path_len": [
+      1.9023809523809525,
+      0.06314259840212792
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.9449197860962567,
+      0.046818874278289936
+     ],
+     "f1": [
+      0.9476232917409388,
+      0.04599416446454538
+     ],
+     "path_acc": [
+      0.8834224598930481,
+      0.0921605100188234
+     ],
+     "path_len": [
+      1.1545454545454548,
+      0.13796879371565543
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.8824742268041238,
+      0.044002366992958696
+     ],
+     "f1": [
+      0.9025061389179461,
+      0.04506357424011571
+     ],
+     "path_acc": [
+      0.8515463917525773,
+      0.04595060517545821
+     ],
+     "path_len": [
+      2.0639175257731956,
+      0.056116467126669366
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.6951219512195123,
+      0.0976368683720387
+     ],
+     "f1": [
+      0.738772491097291,
+      0.08271369982200681
+     ],
+     "path_acc": [
+      0.6886178861788618,
+      0.09724344966779278
+     ],
+     "path_len": [
+      2.7845528455284554,
+      0.11304927918233819
+     ]
+    }
+   },
+   "train_time": [
+    33.492750477790835,
+    0.504839072308772
+   ],
+   "to_threshold": {
+    "reached": 10,
+    "mean_ci": [
+     3250.0,
+     386.33688453426765
+    ]
+   }
+  },
+  "reinforce": {
+   "n": 10,
+   "valid": {
+    "all": {
+     "exact": [
+      0.984126984126984,
+      0.010788787888395603
+     ],
+     "f1": [
+      0.9879416923464543,
+      0.009441145938565883
+     ],
+     "path_acc": [
+      0.9821428571428571,
+      0.010213249497115242
+     ],
+     "path_len": [
+      1.8789682539682537,
+      0.0036031718820009155
+     ]
+    },
+    "hop1": {
+     "exact": [
+      1.0,
+      0.0
+     ],
+     "f1": [
+      1.0,
+      0.0
+     ],
+     "path_acc": [
+      1.0,
+      0.0
+     ],
+     "path_len": [
+      1.0,
+      0.0
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.9875,
+      0.007696014953941257
+     ],
+     "f1": [
+      0.9893518518518519,
+      0.0070773175000635605
+     ],
+     "path_acc": [
+      0.9822916666666668,
+      0.007893888236649204
+     ],
+     "path_len": [
+      1.9989583333333332,
+      0.002356413711248147
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.9555555555555555,
+      0.03582737379143909
+     ],
+     "f1": [
+      0.9679925189448999,
+      0.031188965540228344
+     ],
+     "path_acc": [
+      0.9555555555555555,
+      0.03582737379143909
+     ],
+     "path_len": [
+      2.9936507936507937,
+      0.014362902620941032
+     ]
+    }
+   },
+   "test": {
+    "all": {
+     "exact": [
+      0.984325396825397,
+      0.007787095224312363
+     ],
+     "f1": [
+      0.9881438158013788,
+      0.0074458318649010475
+     ],
+     "path_acc": [
+      0.9761904761904759,
+      0.007716347921883683
+     ],
+     "path_len": [
+      1.8700396825396826,
+      0.006249837112583254
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.9925133689839571,
+      0.0036957242183277323
+     ],
+     "f1": [
+      0.996078431372549,
+      0.0036957242183277266
+     ],
+     "path_acc": [
+      0.9711229946524064,
+      0.0036957242183277323
+     ],
+     "path_len": [
+      1.0,
+      0.0
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.9835051546391753,
+      0.004186284928284599
+     ],
+     "f1": [
+      0.9884085330477083,
+      0.0030922808857719664
+     ],
+     "path_acc": [
+      0.9829896907216495,
+      0.004275554775048172
+     ],
+     "path_len": [
+      2.0,
+      0.0
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.9731707317073172,
+      0.03267623606045133
+     ],
+     "f1": [
+      0.9756630982599418,
+      0.03227345370217226
+     ],
+     "path_acc": [
+      0.9731707317073172,
+      0.03267623606045133
+     ],
+     "path_len": [
+      2.9878048780487805,
+      0.02560908865643878
+     ]
+    }
+   },
+   "test_new": {
+    "all": {
+     "exact": [
+      0.8255952380952379,
+      0.04806509090785635
+     ],
+     "f1": [
+      0.8315140992022713,
+      0.04762243437070337
+     ],
+     "path_acc": [
+      0.8152777777777779,
+      0.04791116131725158
+     ],
+     "path_len": [
+      1.7265873015873017,
+      0.05175332096242026
+     ]
+    },
+    "hop1": {
+     "exact": [
+      0.9893048128342243,
+      0.0044172353179553
+     ],
+     "f1": [
+      0.9929411764705882,
+      0.004270501838705193
+     ],
+     "path_acc": [
+      0.9679144385026739,
+      0.0044172353179553
+     ],
+     "path_len": [
+      1.0,
+      0.0
+     ]
+    },
+    "hop2": {
+     "exact": [
+      0.8974226804123712,
+      0.0627810400199141
+     ],
+     "f1": [
+      0.9075667070246386,
+      0.06217815855570383
+     ],
+     "path_acc": [
+      0.8912371134020619,
+      0.06392568588324808
+     ],
+     "path_len": [
+      1.9489690721649484,
+      0.061221563846136126
+     ]
+    },
+    "hop3": {
+     "exact": [
+      0.46341463414634154,
+      0.14579784618735822
+     ],
+     "f1": [
+      0.4661395515054051,
+      0.14615395424443203
+     ],
+     "path_acc": [
+      0.46341463414634154,
+      0.14579784618735822
+     ],
+     "path_len": [
+      2.4804878048780488,
+      0.17146690045068128
+     ]
+    }
+   },
+   "train_time": [
+    24.789383316040038,
+    0.5739538523021913
+   ],
+   "to_threshold": {
+    "reached": 10,
+    "mean_ci": [
+     11550.0,
+     833.7310066599586
+    ]
+   }
+  }
+ },
+ "by_type": {
+  "movie_to_director": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_writer": {
+   "q_learning": 0.9166666666666666,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_actor": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_genre": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_year": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "director_to_movie": {
+   "q_learning": 0.9210526315789475,
+   "dqn": 0.9842105263157894,
+   "reinforce": 0.9894736842105264
+  },
+  "writer_to_movie": {
+   "q_learning": 0.8958333333333333,
+   "dqn": 0.9833333333333334,
+   "reinforce": 0.9500000000000002
+  },
+  "actor_to_movie": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "director_to_movie_to_actor": {
+   "q_learning": 0.8894736842105262,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "director_to_movie_to_genre": {
+   "q_learning": 0.6368421052631579,
+   "dqn": 0.9315789473684213,
+   "reinforce": 0.9894736842105264
+  },
+  "director_to_movie_to_year": {
+   "q_learning": 0.9473684210526315,
+   "dqn": 1.0,
+   "reinforce": 0.9894736842105264
+  },
+  "actor_to_movie_to_director": {
+   "q_learning": 0.9583333333333334,
+   "dqn": 1.0,
+   "reinforce": 0.9583333333333334
+  },
+  "actor_to_movie_to_genre": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "actor_to_movie_to_year": {
+   "q_learning": 0.8791666666666667,
+   "dqn": 1.0,
+   "reinforce": 0.9541666666666666
+  },
+  "actor_to_movie_to_actor": {
+   "q_learning": 0.9583333333333334,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_director_to_movie": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 0.9588235294117646
+  },
+  "movie_to_actor_to_movie": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_director_to_movie_to_actor": {
+   "q_learning": 0.9941176470588236,
+   "dqn": 1.0,
+   "reinforce": 0.8529411764705882
+  },
+  "movie_to_director_to_movie_to_genre": {
+   "q_learning": 1.0,
+   "dqn": 0.9764705882352942,
+   "reinforce": 0.9823529411764707
+  },
+  "movie_to_director_to_movie_to_year": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 0.9705882352941175
+  },
+  "movie_to_actor_to_movie_to_director": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_actor_to_movie_to_genre": {
+   "q_learning": 1.0,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  },
+  "movie_to_actor_to_movie_to_year": {
+   "q_learning": 0.9875,
+   "dqn": 1.0,
+   "reinforce": 1.0
+  }
+ },
+ "by_type_new": {
+  "movie_to_director": {
+   "template": "which person directed the film <e>",
+   "gold": "directed_by",
+   "q_learning": {
+    "exact": 0.375,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.8208333333333332,
+    "top_path": "directed_by",
+    "top_path_seeds": 8
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "directed_by",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_writer": {
+   "template": "which person wrote the film <e>",
+   "gold": "written_by",
+   "q_learning": {
+    "exact": 0.04166666666666667,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.9541666666666666,
+    "top_path": "written_by",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "written_by",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_actor": {
+   "template": "which people starred in the film <e>",
+   "gold": "starred_actors",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.85,
+    "top_path": "starred_actors",
+    "top_path_seeds": 9
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "starred_actors",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_genre": {
+   "template": "the film <e> is of what genre",
+   "gold": "has_genre",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 1.0,
+    "top_path": "has_genre",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "has_genre",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_year": {
+   "template": "what year was the film <e> released",
+   "gold": "release_year",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.9666666666666666,
+    "top_path": "release_year",
+    "top_path_seeds": 6
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "release_year",
+    "top_path_seeds": 10
+   }
+  },
+  "director_to_movie": {
+   "template": "which films did <e> direct",
+   "gold": "directed_by^-1",
+   "q_learning": {
+    "exact": 0.05263157894736842,
+    "top_path": "directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 1.0,
+    "top_path": "directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.9842105263157894,
+    "top_path": "directed_by^-1",
+    "top_path_seeds": 10
+   }
+  },
+  "writer_to_movie": {
+   "template": "which films did <e> write",
+   "gold": "written_by^-1",
+   "q_learning": {
+    "exact": 0.29166666666666663,
+    "top_path": "written_by^-1 > directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.9791666666666667,
+    "top_path": "written_by^-1",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.9291666666666666,
+    "top_path": "written_by^-1",
+    "top_path_seeds": 10
+   }
+  },
+  "actor_to_movie": {
+   "template": "which films did <e> star in",
+   "gold": "starred_actors^-1",
+   "q_learning": {
+    "exact": 0.25,
+    "top_path": "starred_actors^-1 > directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 1.0,
+    "top_path": "starred_actors^-1",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "starred_actors^-1",
+    "top_path_seeds": 10
+   }
+  },
+  "director_to_movie_to_actor": {
+   "template": "which actors starred in the films that <e> directed",
+   "gold": "directed_by^-1 > starred_actors",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.8526315789473683,
+    "top_path": "directed_by^-1 > starred_actors",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.9157894736842106,
+    "top_path": "directed_by^-1 > starred_actors",
+    "top_path_seeds": 10
+   }
+  },
+  "director_to_movie_to_genre": {
+   "template": "the films that <e> directed are of what genres",
+   "gold": "directed_by^-1 > has_genre",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.8315789473684209,
+    "top_path": "directed_by^-1 > has_genre",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.9789473684210528,
+    "top_path": "directed_by^-1 > has_genre",
+    "top_path_seeds": 10
+   }
+  },
+  "director_to_movie_to_year": {
+   "template": "what years were the films that <e> directed released",
+   "gold": "directed_by^-1 > release_year",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.9842105263157894,
+    "top_path": "directed_by^-1 > release_year",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.9894736842105264,
+    "top_path": "directed_by^-1 > release_year",
+    "top_path_seeds": 10
+   }
+  },
+  "actor_to_movie_to_director": {
+   "template": "which directors directed the films that <e> starred in",
+   "gold": "starred_actors^-1 > directed_by",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "starred_actors^-1 > directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.7166666666666666,
+    "top_path": "starred_actors^-1 > directed_by",
+    "top_path_seeds": 7
+   },
+   "reinforce": {
+    "exact": 0.5791666666666666,
+    "top_path": "starred_actors^-1 > directed_by",
+    "top_path_seeds": 6
+   }
+  },
+  "actor_to_movie_to_genre": {
+   "template": "the films that <e> starred in are of what genres",
+   "gold": "starred_actors^-1 > has_genre",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "starred_actors^-1 > directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 1.0,
+    "top_path": "starred_actors^-1 > has_genre",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.8,
+    "top_path": "starred_actors^-1 > has_genre",
+    "top_path_seeds": 8
+   }
+  },
+  "actor_to_movie_to_year": {
+   "template": "what years were the films that <e> starred in released",
+   "gold": "starred_actors^-1 > release_year",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "starred_actors^-1 > directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.9875,
+    "top_path": "starred_actors^-1 > release_year",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.95,
+    "top_path": "starred_actors^-1 > release_year",
+    "top_path_seeds": 10
+   }
+  },
+  "actor_to_movie_to_actor": {
+   "template": "which actors starred in the films that <e> starred in",
+   "gold": "starred_actors^-1 > starred_actors",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "starred_actors^-1 > directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.8625,
+    "top_path": "starred_actors^-1 > starred_actors",
+    "top_path_seeds": 9
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "starred_actors^-1 > starred_actors",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_director_to_movie": {
+   "template": "which other films share a director with <e>",
+   "gold": "directed_by > directed_by^-1",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.6411764705882353,
+    "top_path": "directed_by > directed_by^-1",
+    "top_path_seeds": 7
+   },
+   "reinforce": {
+    "exact": 0.9058823529411765,
+    "top_path": "directed_by > directed_by^-1",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_actor_to_movie": {
+   "template": "which other films share actors with <e>",
+   "gold": "starred_actors > starred_actors^-1",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 1.0,
+    "top_path": "starred_actors > starred_actors^-1",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "starred_actors > starred_actors^-1",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_director_to_movie_to_actor": {
+   "template": "which actors starred in other films that share a director with <e>",
+   "gold": "directed_by > directed_by^-1 > starred_actors",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.0058823529411764705,
+    "top_path": "starred_actors > starred_actors^-1",
+    "top_path_seeds": 9
+   },
+   "reinforce": {
+    "exact": 0.0,
+    "top_path": "starred_actors > starred_actors^-1",
+    "top_path_seeds": 10
+   }
+  },
+  "movie_to_director_to_movie_to_genre": {
+   "template": "other films that share a director with <e> are of what genres",
+   "gold": "directed_by > directed_by^-1 > has_genre",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.31764705882352934,
+    "top_path": "starred_actors > starred_actors^-1 > has_genre",
+    "top_path_seeds": 5
+   },
+   "reinforce": {
+    "exact": 0.5647058823529412,
+    "top_path": "directed_by > directed_by^-1 > has_genre",
+    "top_path_seeds": 6
+   }
+  },
+  "movie_to_director_to_movie_to_year": {
+   "template": "what years were other films that share a director with <e> released",
+   "gold": "directed_by > directed_by^-1 > release_year",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.7529411764705882,
+    "top_path": "directed_by > directed_by^-1 > release_year",
+    "top_path_seeds": 8
+   },
+   "reinforce": {
+    "exact": 0.3882352941176471,
+    "top_path": "directed_by > directed_by^-1 > release_year",
+    "top_path_seeds": 4
+   }
+  },
+  "movie_to_actor_to_movie_to_director": {
+   "template": "which directors directed other films that share actors with <e>",
+   "gold": "starred_actors > starred_actors^-1 > directed_by",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 0.8,
+    "top_path": "starred_actors > starred_actors^-1 > directed_by",
+    "top_path_seeds": 8
+   },
+   "reinforce": {
+    "exact": 0.0,
+    "top_path": "starred_actors > starred_actors^-1",
+    "top_path_seeds": 7
+   }
+  },
+  "movie_to_actor_to_movie_to_genre": {
+   "template": "other films that share actors with <e> are of what genres",
+   "gold": "starred_actors > starred_actors^-1 > has_genre",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 1.0,
+    "top_path": "starred_actors > starred_actors^-1 > has_genre",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 0.7,
+    "top_path": "starred_actors > starred_actors^-1 > has_genre",
+    "top_path_seeds": 7
+   }
+  },
+  "movie_to_actor_to_movie_to_year": {
+   "template": "what years were other films that share actors with <e> released",
+   "gold": "starred_actors > starred_actors^-1 > release_year",
+   "q_learning": {
+    "exact": 0.0,
+    "top_path": "directed_by > directed_by^-1 > directed_by",
+    "top_path_seeds": 10
+   },
+   "dqn": {
+    "exact": 1.0,
+    "top_path": "starred_actors > starred_actors^-1 > release_year",
+    "top_path_seeds": 10
+   },
+   "reinforce": {
+    "exact": 1.0,
+    "top_path": "starred_actors > starred_actors^-1 > release_year",
+    "top_path_seeds": 10
+   }
+  }
+ },
+ "path_errors": {
+  "q_learning": {
+   "episodes": 5040,
+   "wrong": 302,
+   "wrong_but_exact": 89.0,
+   "director_writer_swaps": 108,
+   "top": [
+    {
+     "qtype": "director_to_movie_to_genre",
+     "path": "written_by^-1 > has_genre",
+     "count": 40
+    },
+    {
+     "qtype": "director_to_movie_to_year",
+     "path": "written_by^-1 > release_year",
+     "count": 38
+    },
+    {
+     "qtype": "writer_to_movie",
+     "path": "directed_by^-1",
+     "count": 30
+    },
+    {
+     "qtype": "movie_to_writer",
+     "path": "written_by > starred_actors^-1 > directed_by",
+     "count": 20
+    },
+    {
+     "qtype": "writer_to_movie",
+     "path": "directed_by^-1 > directed_by",
+     "count": 20
+    }
+   ]
+  },
+  "dqn": {
+   "episodes": 5040,
+   "wrong": 51,
+   "wrong_but_exact": 27.0,
+   "director_writer_swaps": 35,
+   "top": [
+    {
+     "qtype": "director_to_movie_to_genre",
+     "path": "written_by^-1 > has_genre",
+     "count": 23
+    },
+    {
+     "qtype": "writer_to_movie",
+     "path": "directed_by^-1",
+     "count": 11
+    },
+    {
+     "qtype": "director_to_movie",
+     "path": "directed_by^-1 > written_by > written_by^-1",
+     "count": 6
+    },
+    {
+     "qtype": "movie_to_director_to_movie_to_genre",
+     "path": "starred_actors > starred_actors^-1 > has_genre",
+     "count": 4
+    },
+    {
+     "qtype": "director_to_movie_to_genre",
+     "path": "starred_actors^-1 > has_genre",
+     "count": 2
+    }
+   ]
+  },
+  "reinforce": {
+   "episodes": 5040,
+   "wrong": 120,
+   "wrong_but_exact": 41.0,
+   "director_writer_swaps": 50,
+   "top": [
+    {
+     "qtype": "writer_to_movie",
+     "path": "directed_by^-1",
+     "count": 50
+    },
+    {
+     "qtype": "movie_to_director_to_movie_to_actor",
+     "path": "starred_actors > starred_actors^-1",
+     "count": 14
+    },
+    {
+     "qtype": "actor_to_movie_to_year",
+     "path": "directed_by^-1 > release_year",
+     "count": 11
+    },
+    {
+     "qtype": "movie_to_director_to_movie",
+     "path": "directed_by > starred_actors^-1",
+     "count": 7
+    },
+    {
+     "qtype": "actor_to_movie_to_director",
+     "path": "directed_by^-1 > directed_by",
+     "count": 5
+    }
+   ]
+  }
+ },
+ "q_example": {
+  "template": "what are the genres of the movies directed by <e>",
+  "q": {
+   "directed_by^-1": 0.8100000000015463,
+   "written_by^-1": 0.8105869313487398,
+   "starred_actors^-1": 0.8907105396736
+  }
+ },
+ "reward": {
+  "q_learning": {
+   "f1": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.976190476190476,
+       0.0034840834646233322
+      ],
+      "f1": [
+       0.9776813115409606,
+       0.004162769661227963
+      ],
+      "path_acc": [
+       0.965079365079365,
+       0.005397518894113121
+      ],
+      "path_len": [
+       1.8984126984126983,
+       0.0026987594470565604
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9520833333333334,
+       0.007084243548523548
+      ],
+      "f1": [
+       0.9520833333333334,
+       0.007084243548523548
+      ],
+      "path_acc": [
+       0.9229166666666666,
+       0.007084243548523548
+      ],
+      "path_len": [
+       2.0458333333333334,
+       0.007084243548523698
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9777777777777779,
+       0.017628222890144714
+      ],
+      "f1": [
+       0.9837411191797157,
+       0.01616200707416102
+      ],
+      "path_acc": [
+       0.9777777777777779,
+       0.017628222890144714
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9571428571428571,
+       0.004122423149538002
+      ],
+      "f1": [
+       0.9615137080473215,
+       0.005521168659776732
+      ],
+      "path_acc": [
+       0.9404761904761905,
+       0.002463619044055079
+      ],
+      "path_len": [
+       1.9091269841269842,
+       0.005340998814162552
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9700534759358289,
+       0.005938920011118299
+      ],
+      "f1": [
+       0.9700534759358289,
+       0.005938920011118299
+      ],
+      "path_acc": [
+       0.9540106951871656,
+       0.005938920011118298
+      ],
+      "path_len": [
+       1.0481283422459895,
+       0.00939025703834317
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9195876288659794,
+       0.012476539830768402
+      ],
+      "f1": [
+       0.9304576866432537,
+       0.01518453335858812
+      ],
+      "path_acc": [
+       0.8917525773195877,
+       0.0
+      ],
+      "path_len": [
+       2.047422680412371,
+       0.016566843148103187
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9967479674796748,
+       0.005529165696408612
+      ],
+      "f1": [
+       0.9975131516021042,
+       0.004549556961094689
+      ],
+      "path_acc": [
+       0.9967479674796748,
+       0.005529165696408612
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.047619047619047616,
+       0.0
+      ],
+      "f1": [
+       0.08614053241534668,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6845238095238093,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.12834224598930483,
+       0.0
+      ],
+      "f1": [
+       0.21151282746123892,
+       3.8530916029980064e-17
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6149732620320854,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6752577319587627,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.03139780164295166,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.8048780487804876,
+       0.0
+      ]
+     }
+    },
+    "train_time": [
+     2.508958673477173,
+     0.09405246121031413
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      10600.0,
+      519.4253168417838
+     ]
+    }
+   },
+   "exact": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.976190476190476,
+       0.004927238088110158
+      ],
+      "f1": [
+       0.976923076923077,
+       0.004182961237366271
+      ],
+      "path_acc": [
+       0.965079365079365,
+       0.006424332479002768
+      ],
+      "path_len": [
+       1.898412698412698,
+       0.004407055722536164
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.95,
+       0.005784260635828777
+      ],
+      "f1": [
+       0.95,
+       0.005784260635828777
+      ],
+      "path_acc": [
+       0.9208333333333332,
+       0.007084243548523548
+      ],
+      "path_len": [
+       2.0458333333333334,
+       0.011568521271657585
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.980952380952381,
+       0.02159007557645256
+      ],
+      "f1": [
+       0.9838827838827839,
+       0.01826852548776756
+      ],
+      "path_acc": [
+       0.980952380952381,
+       0.02159007557645256
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9575396825396826,
+       0.004122423149538005
+      ],
+      "f1": [
+       0.9617899296470724,
+       0.004945291107863785
+      ],
+      "path_acc": [
+       0.9408730158730159,
+       0.0026987594470565604
+      ],
+      "path_len": [
+       1.9115079365079368,
+       0.0033052917919021226
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9711229946524064,
+       0.0036368309126110078
+      ],
+      "f1": [
+       0.9711229946524064,
+       0.0036368309126110078
+      ],
+      "path_acc": [
+       0.9550802139037433,
+       0.0036368309126110078
+      ],
+      "path_len": [
+       1.0470588235294118,
+       0.0072736618252220156
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.920618556701031,
+       0.013272006535716904
+      ],
+      "f1": [
+       0.9314886144783052,
+       0.015395041029798811
+      ],
+      "path_acc": [
+       0.8927835051546392,
+       0.0028623145414410143
+      ],
+      "path_len": [
+       2.0556701030927833,
+       0.008345009199529602
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.995121951219512,
+       0.005529165696408612
+      ],
+      "f1": [
+       0.9953929539295393,
+       0.005266969034250576
+      ],
+      "path_acc": [
+       0.995121951219512,
+       0.005529165696408612
+      ],
+      "path_len": [
+       2.9983739837398375,
+       0.004514544886500563
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.047619047619047616,
+       0.0
+      ],
+      "f1": [
+       0.08614053241534668,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6845238095238093,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.12834224598930483,
+       0.0
+      ],
+      "f1": [
+       0.21151282746123892,
+       3.8530916029980064e-17
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6149732620320854,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6752577319587627,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.03139780164295166,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.8048780487804876,
+       0.0
+      ]
+     }
+    },
+    "train_time": [
+     2.5957123756408693,
+     0.0990083140044428
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      10900.0,
+      1194.19419404999
+     ]
+    }
+   },
+   "hit": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.9428571428571428,
+       0.0026987594470565604
+      ],
+      "f1": [
+       0.953701016796255,
+       0.002466567472887947
+      ],
+      "path_acc": [
+       0.9119047619047619,
+       0.002203527861268082
+      ],
+      "path_len": [
+       1.896031746031746,
+       0.004122423149537952
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       0.978494623655914,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9375,
+       0.009145719094636245
+      ],
+      "f1": [
+       0.9375,
+       0.009145719094636245
+      ],
+      "path_acc": [
+       0.8875,
+       0.005784260635828777
+      ],
+      "path_len": [
+       2.05,
+       0.010821360767537272
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.8666666666666668,
+       0.017628222890144717
+      ],
+      "f1": [
+       0.9100421624231148,
+       0.015968422682955705
+      ],
+      "path_acc": [
+       0.8507936507936508,
+       0.017628222890144717
+      ],
+      "path_len": [
+       2.984126984126984,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9349206349206349,
+       0.0047388658494047055
+      ],
+      "f1": [
+       0.9482618461785128,
+       0.002717199862233783
+      ],
+      "path_acc": [
+       0.9031746031746032,
+       0.0047388658494047055
+      ],
+      "path_len": [
+       1.9071428571428573,
+       0.002061211574769075
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9647058823529411,
+       0.0036368309126110078
+      ],
+      "f1": [
+       0.9647058823529411,
+       0.0036368309126110078
+      ],
+      "path_acc": [
+       0.9379679144385026,
+       0.0036368309126110078
+      ],
+      "path_len": [
+       1.049197860962567,
+       0.0072736618252220156
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9020618556701031,
+       0.0
+      ],
+      "f1": [
+       0.9269877888434589,
+       0.0047275415132529905
+      ],
+      "path_acc": [
+       0.845360824742268,
+       0.0
+      ],
+      "path_len": [
+       2.0463917525773194,
+       0.007838771205111493
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9414634146341463,
+       0.021885068311690247
+      ],
+      "f1": [
+       0.9568157677913776,
+       0.01460187889221705
+      ],
+      "path_acc": [
+       0.9414634146341463,
+       0.021885068311690247
+      ],
+      "path_len": [
+       2.991869918699187,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.047619047619047616,
+       0.0
+      ],
+      "f1": [
+       0.08614053241534668,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6845238095238093,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.12834224598930483,
+       0.0
+      ],
+      "f1": [
+       0.21151282746123892,
+       3.8530916029980064e-17
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6149732620320854,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6752577319587627,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.03139780164295166,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.8048780487804876,
+       0.0
+      ]
+     }
+    },
+    "train_time": [
+     2.595889377593994,
+     0.1503722367225459
+    ],
+    "to_threshold": {
+     "reached": 0,
+     "mean_ci": null
+    }
+   }
+  },
+  "dqn": {
+   "f1": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.9952380952380953,
+       0.013221167167608553
+      ],
+      "f1": [
+       0.9972494172494173,
+       0.007636842014297028
+      ],
+      "path_acc": [
+       0.9920634920634921,
+       0.017068453419190718
+      ],
+      "path_len": [
+       1.880952380952381,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       0.9916666666666666,
+       0.014168487097047018
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.980952380952381,
+       0.052884668670434155
+      ],
+      "f1": [
+       0.9889976689976689,
+       0.03054736805718787
+      ],
+      "path_acc": [
+       0.980952380952381,
+       0.052884668670434155
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.996031746031746,
+       0.007593383866577086
+      ],
+      "f1": [
+       0.9983363858363858,
+       0.0035026170934838604
+      ],
+      "path_acc": [
+       0.9928571428571429,
+       0.011370075651336652
+      ],
+      "path_len": [
+       1.873015873015873,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9978609625668449,
+       0.0036368309126110078
+      ],
+      "f1": [
+       0.9992869875222816,
+       0.0012122769708702854
+      ],
+      "path_acc": [
+       0.9957219251336898,
+       0.00555535098226509
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9958762886597938,
+       0.0070112101098789
+      ],
+      "f1": [
+       0.9988104678826328,
+       0.0020224644547728347
+      ],
+      "path_acc": [
+       0.9907216494845361,
+       0.013116773048926333
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9934959349593496,
+       0.01805817954600188
+      ],
+      "f1": [
+       0.9961434229726912,
+       0.010707574410289574
+      ],
+      "path_acc": [
+       0.991869918699187,
+       0.022572724432502383
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.8480158730158731,
+       0.06906047558847707
+      ],
+      "f1": [
+       0.8684440674505591,
+       0.06171275719867641
+      ],
+      "path_acc": [
+       0.8003968253968253,
+       0.09977809202513824
+      ],
+      "path_len": [
+       1.9365079365079363,
+       0.13302402224628515
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9122994652406418,
+       0.09686085411037136
+      ],
+      "f1": [
+       0.9152109328579916,
+       0.0952498552775649
+      ],
+      "path_acc": [
+       0.8213903743315509,
+       0.19132864747925307
+      ],
+      "path_len": [
+       1.2395721925133691,
+       0.2897088334850191
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.8762886597938145,
+       0.052193110729320626
+      ],
+      "f1": [
+       0.9012114656645099,
+       0.05735628266234865
+      ],
+      "path_acc": [
+       0.8443298969072165,
+       0.07725598516053268
+      ],
+      "path_len": [
+       2.064948453608247,
+       0.0764832726638926
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.7056910569105691,
+       0.1960581135627426
+      ],
+      "f1": [
+       0.7456613106644092,
+       0.1621659596973811
+      ],
+      "path_acc": [
+       0.6991869918699187,
+       0.1945711235027253
+      ],
+      "path_len": [
+       2.7934959349593496,
+       0.11957153735675413
+      ]
+     }
+    },
+    "train_time": [
+     33.46548953056335,
+     0.7739840610004672
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      3300.0,
+      340.04369032912786
+     ]
+    }
+   },
+   "exact": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       0.9952380952380953,
+       0.008814111445072383
+      ],
+      "path_len": [
+       1.884126984126984,
+       0.008814111445072327
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       0.9956989247311828,
+       0.0119416993771948
+      ],
+      "path_len": [
+       1.0086021505376344,
+       0.0238833987543896
+      ]
+     },
+     "hop2": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       0.9916666666666666,
+       0.014168487097047018
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.996031746031746,
+       0.0030173047892691073
+      ],
+      "f1": [
+       0.9982193732193732,
+       0.001722316337812536
+      ],
+      "path_acc": [
+       0.9888888888888889,
+       0.014637297682166308
+      ],
+      "path_len": [
+       1.8797619047619047,
+       0.01872998682077882
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9935828877005347,
+       0.00555535098226509
+      ],
+      "f1": [
+       0.9964349376114082,
+       0.004140714145071558
+      ],
+      "path_acc": [
+       0.9764705882352942,
+       0.03405182217278402
+      ],
+      "path_len": [
+       1.018181818181818,
+       0.05048082009450529
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9958762886597938,
+       0.0070112101098789
+      ],
+      "f1": [
+       0.9988104678826328,
+       0.0020224644547728347
+      ],
+      "path_acc": [
+       0.9938144329896907,
+       0.010516815164818349
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.8543650793650792,
+       0.07334388779800843
+      ],
+      "f1": [
+       0.8647328680356781,
+       0.07435034179589523
+      ],
+      "path_acc": [
+       0.8484126984126984,
+       0.07640397238554607
+      ],
+      "path_len": [
+       1.867063492063492,
+       0.11407380897835864
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.990374331550802,
+       0.01653325359580121
+      ],
+      "f1": [
+       0.9910873440285204,
+       0.01656285658028657
+      ],
+      "path_acc": [
+       0.983957219251337,
+       0.024844284870429816
+      ],
+      "path_len": [
+       1.011764705882353,
+       0.020139857629395054
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.8484536082474227,
+       0.17449557791287704
+      ],
+      "f1": [
+       0.857598519427585,
+       0.1738557380683992
+      ],
+      "path_acc": [
+       0.8391752577319588,
+       0.17577035227324264
+      ],
+      "path_len": [
+       2.1216494845360825,
+       0.1700971207055903
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.6569105691056911,
+       0.1160685890618235
+      ],
+      "f1": [
+       0.6838855234772108,
+       0.11809732590759751
+      ],
+      "path_acc": [
+       0.6569105691056911,
+       0.1160685890618235
+      ],
+      "path_len": [
+       2.765853658536585,
+       0.20582067105549687
+      ]
+     }
+    },
+    "train_time": [
+     33.49551830291748,
+     0.2620884692039248
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      2800.0,
+      707.857388491136
+     ]
+    }
+   },
+   "hit": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.9412698412698411,
+       0.050657183757102264
+      ],
+      "f1": [
+       0.9571602410218942,
+       0.036593076025409996
+      ],
+      "path_acc": [
+       0.9293650793650793,
+       0.05368202719254212
+      ],
+      "path_len": [
+       1.8674603174603175,
+       0.06306094824834212
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.978494623655914,
+       0.038925177651007704
+      ],
+      "f1": [
+       0.9818796318290831,
+       0.03276169240269157
+      ],
+      "path_acc": [
+       0.978494623655914,
+       0.038925177651007704
+      ],
+      "path_len": [
+       1.0365591397849463,
+       0.06089095814977509
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9770833333333332,
+       0.028040243774353147
+      ],
+      "f1": [
+       0.9790773371655724,
+       0.0243918666118979
+      ],
+      "path_acc": [
+       0.95,
+       0.04230821910717923
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.8317460317460317,
+       0.15804072963011467
+      ],
+      "f1": [
+       0.8872722318971056,
+       0.11240604168574674
+      ],
+      "path_acc": [
+       0.8253968253968254,
+       0.16665431408277617
+      ],
+      "path_len": [
+       2.892063492063492,
+       0.2151798831151013
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9456349206349206,
+       0.046698417240492895
+      ],
+      "f1": [
+       0.9615289491248535,
+       0.03441287942735574
+      ],
+      "path_acc": [
+       0.9365079365079365,
+       0.047866539407211854
+      ],
+      "path_len": [
+       1.8706349206349207,
+       0.06289229068972026
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9700534759358289,
+       0.03773668473813463
+      ],
+      "f1": [
+       0.9738518932516802,
+       0.032841728792525476
+      ],
+      "path_acc": [
+       0.9636363636363636,
+       0.04130645884378198
+      ],
+      "path_len": [
+       1.0481283422459893,
+       0.07089488594412649
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9773195876288661,
+       0.032193086735653506
+      ],
+      "f1": [
+       0.9835879621248974,
+       0.023288228871960442
+      ],
+      "path_acc": [
+       0.9597938144329896,
+       0.0413304740520742
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.8585365853658538,
+       0.15517824590233942
+      ],
+      "f1": [
+       0.9080018021839986,
+       0.11102665331049141
+      ],
+      "path_acc": [
+       0.8585365853658538,
+       0.15517824590233942
+      ],
+      "path_len": [
+       2.9170731707317072,
+       0.1923853055888764
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.6531746031746033,
+       0.0943344149083533
+      ],
+      "f1": [
+       0.7051952167870646,
+       0.07086253732363093
+      ],
+      "path_acc": [
+       0.621031746031746,
+       0.12774048860204734
+      ],
+      "path_len": [
+       2.0805555555555553,
+       0.23995067723953734
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.6609625668449197,
+       0.1930491603208531
+      ],
+      "f1": [
+       0.7224735574526923,
+       0.13455636753999758
+      ],
+      "path_acc": [
+       0.586096256684492,
+       0.2665328149325387
+      ],
+      "path_len": [
+       1.690909090909091,
+       0.5330449526181072
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.734020618556701,
+       0.15378116187559773
+      ],
+      "f1": [
+       0.746409284694171,
+       0.14821844184355884
+      ],
+      "path_acc": [
+       0.7247422680412371,
+       0.16163842742178475
+      ],
+      "path_len": [
+       2.05360824742268,
+       0.16233386721222584
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.5138211382113822,
+       0.19799766596159613
+      ],
+      "f1": [
+       0.6139222177752679,
+       0.14967762963125555
+      ],
+      "path_acc": [
+       0.5105691056910568,
+       0.1933100497344598
+      ],
+      "path_len": [
+       2.715447154471545,
+       0.40068970239466223
+      ]
+     }
+    },
+    "train_time": [
+     33.845242977142334,
+     0.4671847486650412
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      9700.0,
+      4574.819969267641
+     ]
+    }
+   }
+  },
+  "reinforce": {
+   "f1": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.98015873015873,
+       0.026072493263089774
+      ],
+      "f1": [
+       0.9841755334612478,
+       0.023071473749505148
+      ],
+      "path_acc": [
+       0.9785714285714284,
+       0.024537447796943057
+      ],
+      "path_len": [
+       1.876984126984127,
+       0.00853422670959533
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9875,
+       0.016863872757382332
+      ],
+      "f1": [
+       0.9893518518518519,
+       0.015323944799701408
+      ],
+      "path_acc": [
+       0.9833333333333334,
+       0.0115685212716575
+      ],
+      "path_len": [
+       1.9979166666666663,
+       0.005784260635828777
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9396825396825397,
+       0.08291825860511526
+      ],
+      "f1": [
+       0.9529278834040739,
+       0.07322549266739291
+      ],
+      "path_acc": [
+       0.9396825396825397,
+       0.08291825860511526
+      ],
+      "path_len": [
+       2.9873015873015873,
+       0.03525644578028956
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9813492063492063,
+       0.018971466324401286
+      ],
+      "f1": [
+       0.9853298535161279,
+       0.01806682510234912
+      ],
+      "path_acc": [
+       0.9734126984126984,
+       0.018971466324401297
+      ],
+      "path_len": [
+       1.867063492063492,
+       0.015186767733154171
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9946524064171122,
+       1.5412366411992026e-16
+      ],
+      "f1": [
+       0.9982174688057042,
+       0.0
+      ],
+      "path_acc": [
+       0.9732620320855615,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9835051546391753,
+       0.009493223365938075
+      ],
+      "f1": [
+       0.9882724148703531,
+       0.006395282601241723
+      ],
+      "path_acc": [
+       0.9835051546391753,
+       0.009493223365938075
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9577235772357724,
+       0.07864902137999602
+      ],
+      "f1": [
+       0.9610953741513283,
+       0.07834535425437641
+      ],
+      "path_acc": [
+       0.9577235772357724,
+       0.07864902137999602
+      ],
+      "path_len": [
+       2.975609756097561,
+       0.06222870680902214
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.821031746031746,
+       0.0743670249862343
+      ],
+      "f1": [
+       0.8272155175995423,
+       0.07421736112805165
+      ],
+      "path_acc": [
+       0.8111111111111111,
+       0.07436702498623436
+      ],
+      "path_len": [
+       1.732142857142857,
+       0.09825177144573147
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9914438502673797,
+       0.0036368309126110078
+      ],
+      "f1": [
+       0.9950089126559716,
+       0.0036368309126109323
+      ],
+      "path_acc": [
+       0.9700534759358289,
+       0.0036368309126110078
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.8958762886597939,
+       0.07765264694220365
+      ],
+      "f1": [
+       0.9068999942894189,
+       0.07734161976340015
+      ],
+      "path_acc": [
+       0.8907216494845361,
+       0.07765264694220365
+      ],
+      "path_len": [
+       1.950515463917526,
+       0.08413452131854711
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.4439024390243903,
+       0.29009244394256073
+      ],
+      "f1": [
+       0.4464337830191488,
+       0.29123410937453625
+      ],
+      "path_acc": [
+       0.4439024390243903,
+       0.29009244394256073
+      ],
+      "path_len": [
+       2.5008130081300814,
+       0.37653848435444326
+      ]
+     }
+    },
+    "train_time": [
+     25.33285274505615,
+     0.49609183980025917
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      10900.0,
+      1415.714776982272
+     ]
+    }
+   },
+   "exact": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.9952380952380953,
+       0.004122423149537952
+      ],
+      "f1": [
+       0.9957264957264957,
+       0.0034216769193409617
+      ],
+      "path_acc": [
+       0.9944444444444445,
+       0.0026987594470565604
+      ],
+      "path_len": [
+       1.8801587301587304,
+       0.002203527861268082
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9958333333333333,
+       0.007084243548523472
+      ],
+      "f1": [
+       0.9958333333333333,
+       0.007084243548523472
+      ],
+      "path_acc": [
+       0.99375,
+       0.00708424354852347
+      ],
+      "path_len": [
+       1.9979166666666663,
+       0.005784260635828777
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9873015873015873,
+       0.02159007557645256
+      ],
+      "f1": [
+       0.9892551892551893,
+       0.01826852548776756
+      ],
+      "path_acc": [
+       0.9873015873015873,
+       0.02159007557645256
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9920634920634921,
+       0.0030173047892691073
+      ],
+      "f1": [
+       0.9947818992917032,
+       0.0020323606513797036
+      ],
+      "path_acc": [
+       0.9837301587301587,
+       0.0032121662395014424
+      ],
+      "path_len": [
+       1.873015873015873,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9935828877005347,
+       0.002969460005559149
+      ],
+      "f1": [
+       0.9971479500891265,
+       0.002969460005559087
+      ],
+      "path_acc": [
+       0.972192513368984,
+       0.002969460005559149
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.98659793814433,
+       0.009706580867775485
+      ],
+      "f1": [
+       0.9897386233468708,
+       0.007326043550705364
+      ],
+      "path_acc": [
+       0.9855670103092784,
+       0.008345009199529432
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9983739837398374,
+       0.004514544886500502
+      ],
+      "f1": [
+       0.999139167862267,
+       0.0023900531752061188
+      ],
+      "path_acc": [
+       0.9983739837398374,
+       0.004514544886500502
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.8265873015873015,
+       0.06387855865125196
+      ],
+      "f1": [
+       0.8317144070513887,
+       0.06276067674187223
+      ],
+      "path_acc": [
+       0.817063492063492,
+       0.06373111529778311
+      ],
+      "path_len": [
+       1.7511904761904762,
+       0.058106950317760246
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9882352941176471,
+       0.010910492737832964
+      ],
+      "f1": [
+       0.9919429590017825,
+       0.010534028869388127
+      ],
+      "path_acc": [
+       0.9668449197860962,
+       0.010910492737832964
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9020618556701031,
+       0.08196421486233299
+      ],
+      "f1": [
+       0.9087737702935575,
+       0.0814478472670969
+      ],
+      "path_acc": [
+       0.8979381443298969,
+       0.08386630451238006
+      ],
+      "path_len": [
+       1.9484536082474229,
+       0.0877569020766803
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.46178861788617886,
+       0.22857600413618548
+      ],
+      "f1": [
+       0.46657411693997053,
+       0.22348394513364617
+      ],
+      "path_acc": [
+       0.46178861788617886,
+       0.22857600413618548
+      ],
+      "path_len": [
+       2.5821138211382113,
+       0.24443248593983014
+      ]
+     }
+    },
+    "train_time": [
+     27.528084373474123,
+     4.515603541639582
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      10300.0,
+      3445.477765151337
+     ]
+    }
+   },
+   "hit": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.7682539682539682,
+       0.038102558648731626
+      ],
+      "f1": [
+       0.8283534304825124,
+       0.034176670271395926
+      ],
+      "path_acc": [
+       0.7571428571428571,
+       0.038703133702791916
+      ],
+      "path_len": [
+       1.8888888888888888,
+       0.05953604434148148
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.8688172043010753,
+       0.08569781488922393
+      ],
+      "f1": [
+       0.8860287844095172,
+       0.08566384626677914
+      ],
+      "path_acc": [
+       0.8580645161290323,
+       0.09412377453093451
+      ],
+      "path_len": [
+       1.172043010752688,
+       0.2218072214452829
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9125,
+       0.06633011194073563
+      ],
+      "f1": [
+       0.9220808208841591,
+       0.0607520522307182
+      ],
+      "path_acc": [
+       0.89375,
+       0.07166416478506443
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.4,
+       0.1346858526059709
+      ],
+      "f1": [
+       0.6003909321687108,
+       0.08738601413161115
+      ],
+      "path_acc": [
+       0.4,
+       0.1346858526059709
+      ],
+      "path_len": [
+       2.7777777777777777,
+       0.21769249400324966
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.767063492063492,
+       0.0359384518226973
+      ],
+      "f1": [
+       0.823876250126623,
+       0.033993010149319804
+      ],
+      "path_acc": [
+       0.751984126984127,
+       0.03121124343043801
+      ],
+      "path_len": [
+       1.85515873015873,
+       0.06159047610137718
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.8566844919786096,
+       0.0875109486368898
+      ],
+      "f1": [
+       0.8688461770355719,
+       0.08621068346541035
+      ],
+      "path_acc": [
+       0.8267379679144385,
+       0.08393650270870001
+      ],
+      "path_len": [
+       1.1604278074866312,
+       0.2114372297250402
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.909278350515464,
+       0.048869358310736924
+      ],
+      "f1": [
+       0.9310217657307105,
+       0.04757670612942083
+      ],
+      "path_acc": [
+       0.9010309278350516,
+       0.043738189248330755
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.40650406504065045,
+       0.11837236556057532
+      ],
+      "f1": [
+       0.586513596800067,
+       0.07860722188620729
+      ],
+      "path_acc": [
+       0.40325203252032515,
+       0.12042077769712312
+      ],
+      "path_len": [
+       2.6829268292682924,
+       0.22886560885774188
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.6345238095238095,
+       0.08367967771749717
+      ],
+      "f1": [
+       0.6863655557218149,
+       0.05484714771666363
+      ],
+      "path_acc": [
+       0.6218253968253968,
+       0.07815149475623967
+      ],
+      "path_len": [
+       1.7813492063492062,
+       0.22719056166552876
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.7572192513368984,
+       0.12655962560889492
+      ],
+      "f1": [
+       0.7745912910618793,
+       0.10227638569733921
+      ],
+      "path_acc": [
+       0.7336898395721925,
+       0.11750960304054947
+      ],
+      "path_len": [
+       1.2245989304812832,
+       0.23806662930252248
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.8690721649484537,
+       0.07701700749003944
+      ],
+      "f1": [
+       0.8891188641190672,
+       0.08283722929442519
+      ],
+      "path_acc": [
+       0.8587628865979381,
+       0.06598861166821084
+      ],
+      "path_len": [
+       2.0237113402061855,
+       0.0703454198837666
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.07804878048780488,
+       0.2166981545520229
+      ],
+      "f1": [
+       0.2324439757408477,
+       0.1597678743122178
+      ],
+      "path_acc": [
+       0.07804878048780488,
+       0.2166981545520229
+      ],
+      "path_len": [
+       2.2455284552845525,
+       0.573338313617303
+      ]
+     }
+    },
+    "train_time": [
+     24.869628715515137,
+     1.2009414666779326
+    ],
+    "to_threshold": {
+     "reached": 0,
+     "mean_ci": null
+    }
+   }
+  }
+ },
+ "hparams": [
+  {
+   "group": "q_init",
+   "algo": "q_learning",
+   "param": "q_init",
+   "label": "Initial Q-value",
+   "default": "1.0",
+   "values": {
+    "0.0": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.8015873015873016,
+        0.03174151098864593
+       ],
+       "f1": [
+        0.8587092541803862,
+        0.022198647965577134
+       ],
+       "path_acc": [
+        0.8007936507936508,
+        0.03275779667224315
+       ],
+       "path_len": [
+        1.7976190476190474,
+        0.023885672832426225
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.8916666666666666,
+        0.023495777773948325
+       ],
+       "f1": [
+        0.9061047865153629,
+        0.018890653754312717
+       ],
+       "path_acc": [
+        0.8916666666666666,
+        0.023495777773948325
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.3714285714285714,
+        0.12742413098909686
+       ],
+       "f1": [
+        0.5779154372695631,
+        0.08857490346599782
+       ],
+       "path_acc": [
+        0.3682539682539682,
+        0.13323601648715913
+       ],
+       "path_len": [
+        2.6666666666666665,
+        0.09554269132970485
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.8111111111111111,
+        0.017714089072310132
+       ],
+       "f1": [
+        0.8683779897518195,
+        0.013648315108742898
+       ],
+       "path_acc": [
+        0.8103174603174603,
+        0.0181540474970938
+       ],
+       "path_len": [
+        1.8075396825396826,
+        0.02835838483122036
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9072164948453608,
+        0.016317703495274814
+       ],
+       "f1": [
+        0.9235572259157865,
+        0.013051204791843992
+       ],
+       "path_acc": [
+        0.9061855670103093,
+        0.017760194665728528
+       ],
+       "path_len": [
+        2.0010309278350515,
+        0.0028623145414410143
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.3723577235772358,
+        0.07832442642752327
+       ],
+       "f1": [
+        0.5812390650996292,
+        0.058703587279562895
+       ],
+       "path_acc": [
+        0.37073170731707317,
+        0.07574486135918441
+       ],
+       "path_len": [
+        2.730081300813008,
+        0.11802750724419085
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.4564645290374756,
+      0.09369937340466304
+     ],
+     "to_threshold": {
+      "reached": 0,
+      "mean_ci": null
+     }
+    },
+    "1.0": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.976190476190476,
+        0.0034840834646233322
+       ],
+       "f1": [
+        0.9776813115409606,
+        0.004162769661227963
+       ],
+       "path_acc": [
+        0.965079365079365,
+        0.005397518894113121
+       ],
+       "path_len": [
+        1.8984126984126983,
+        0.0026987594470565604
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9520833333333334,
+        0.007084243548523548
+       ],
+       "f1": [
+        0.9520833333333334,
+        0.007084243548523548
+       ],
+       "path_acc": [
+        0.9229166666666666,
+        0.007084243548523548
+       ],
+       "path_len": [
+        2.0458333333333334,
+        0.007084243548523698
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9777777777777779,
+        0.017628222890144714
+       ],
+       "f1": [
+        0.9837411191797157,
+        0.01616200707416102
+       ],
+       "path_acc": [
+        0.9777777777777779,
+        0.017628222890144714
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9571428571428571,
+        0.004122423149538002
+       ],
+       "f1": [
+        0.9615137080473215,
+        0.005521168659776732
+       ],
+       "path_acc": [
+        0.9404761904761905,
+        0.002463619044055079
+       ],
+       "path_len": [
+        1.9091269841269842,
+        0.005340998814162552
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9700534759358289,
+        0.005938920011118299
+       ],
+       "f1": [
+        0.9700534759358289,
+        0.005938920011118299
+       ],
+       "path_acc": [
+        0.9540106951871656,
+        0.005938920011118298
+       ],
+       "path_len": [
+        1.0481283422459895,
+        0.00939025703834317
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9195876288659794,
+        0.012476539830768402
+       ],
+       "f1": [
+        0.9304576866432537,
+        0.01518453335858812
+       ],
+       "path_acc": [
+        0.8917525773195877,
+        0.0
+       ],
+       "path_len": [
+        2.047422680412371,
+        0.016566843148103187
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "f1": [
+        0.9975131516021042,
+        0.004549556961094689
+       ],
+       "path_acc": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.508958673477173,
+      0.09405246121031413
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       10600.0,
+       519.4253168417838
+      ]
+     }
+    }
+   }
+  },
+  {
+   "group": "q_eps_decay",
+   "algo": "q_learning",
+   "param": "eps_decay",
+   "label": "Epsilon decay fraction",
+   "default": "0.5",
+   "values": {
+    "0.2": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9777777777777776,
+        0.005617915781675662
+       ],
+       "f1": [
+        0.9789158794421953,
+        0.005161499370987174
+       ],
+       "path_acc": [
+        0.9666666666666666,
+        0.005617915781675663
+       ],
+       "path_len": [
+        1.8992063492063491,
+        0.0026987594470565604
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.95,
+        0.010821360767537192
+       ],
+       "f1": [
+        0.95,
+        0.010821360767537192
+       ],
+       "path_acc": [
+        0.9208333333333334,
+        0.007084243548523548
+       ],
+       "path_len": [
+        2.0479166666666666,
+        0.0070842435485236974
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9873015873015873,
+        0.02159007557645256
+       ],
+       "f1": [
+        0.9918539939592572,
+        0.014978695310700714
+       ],
+       "path_acc": [
+        0.9873015873015873,
+        0.02159007557645256
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9591269841269842,
+        0.006183634724306975
+       ],
+       "f1": [
+        0.9628661682233111,
+        0.006188744572481628
+       ],
+       "path_acc": [
+        0.9428571428571428,
+        0.004048139170584841
+       ],
+       "path_len": [
+        1.9095238095238094,
+        0.004475386242656901
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9732620320855615,
+        0.0
+       ],
+       "f1": [
+        0.9732620320855615,
+        0.0
+       ],
+       "path_acc": [
+        0.9572192513368984,
+        0.0
+       ],
+       "path_len": [
+        1.0427807486631016,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9226804123711341,
+        0.013577149996161074
+       ],
+       "f1": [
+        0.9320509387519695,
+        0.01470594107259664
+       ],
+       "path_acc": [
+        0.8958762886597939,
+        0.008345009199529367
+       ],
+       "path_len": [
+        2.0546391752577318,
+        0.00970658086777542
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.995121951219512,
+        0.005529165696408612
+       ],
+       "f1": [
+        0.9956639566395664,
+        0.004962578086852479
+       ],
+       "path_acc": [
+        0.995121951219512,
+        0.005529165696408612
+       ],
+       "path_len": [
+        2.9983739837398375,
+        0.004514544886500564
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.565775680541992,
+      0.14713884053629764
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       8600.0,
+       809.4658923543516
+      ]
+     }
+    },
+    "0.5": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.976190476190476,
+        0.0034840834646233322
+       ],
+       "f1": [
+        0.9776813115409606,
+        0.004162769661227963
+       ],
+       "path_acc": [
+        0.965079365079365,
+        0.005397518894113121
+       ],
+       "path_len": [
+        1.8984126984126983,
+        0.0026987594470565604
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9520833333333334,
+        0.007084243548523548
+       ],
+       "f1": [
+        0.9520833333333334,
+        0.007084243548523548
+       ],
+       "path_acc": [
+        0.9229166666666666,
+        0.007084243548523548
+       ],
+       "path_len": [
+        2.0458333333333334,
+        0.007084243548523698
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9777777777777779,
+        0.017628222890144714
+       ],
+       "f1": [
+        0.9837411191797157,
+        0.01616200707416102
+       ],
+       "path_acc": [
+        0.9777777777777779,
+        0.017628222890144714
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9571428571428571,
+        0.004122423149538002
+       ],
+       "f1": [
+        0.9615137080473215,
+        0.005521168659776732
+       ],
+       "path_acc": [
+        0.9404761904761905,
+        0.002463619044055079
+       ],
+       "path_len": [
+        1.9091269841269842,
+        0.005340998814162552
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9700534759358289,
+        0.005938920011118299
+       ],
+       "f1": [
+        0.9700534759358289,
+        0.005938920011118299
+       ],
+       "path_acc": [
+        0.9540106951871656,
+        0.005938920011118298
+       ],
+       "path_len": [
+        1.0481283422459895,
+        0.00939025703834317
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9195876288659794,
+        0.012476539830768402
+       ],
+       "f1": [
+        0.9304576866432537,
+        0.01518453335858812
+       ],
+       "path_acc": [
+        0.8917525773195877,
+        0.0
+       ],
+       "path_len": [
+        2.047422680412371,
+        0.016566843148103187
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "f1": [
+        0.9975131516021042,
+        0.004549556961094689
+       ],
+       "path_acc": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.508958673477173,
+      0.09405246121031413
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       10600.0,
+       519.4253168417838
+      ]
+     }
+    },
+    "0.8": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9722222222222221,
+        0.0060346095785382145
+       ],
+       "f1": [
+        0.9734160900827566,
+        0.004719810999009741
+       ],
+       "path_acc": [
+        0.9603174603174602,
+        0.007790647466180797
+       ],
+       "path_len": [
+        1.8999999999999997,
+        0.002203527861268082
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9479166666666666,
+        0.0
+       ],
+       "f1": [
+        0.9479166666666666,
+        0.0
+       ],
+       "path_acc": [
+        0.9166666666666666,
+        0.009145719094636295
+       ],
+       "path_len": [
+        2.0500000000000003,
+        0.005784260635828901
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9682539682539684,
+        0.02413843831415297
+       ],
+       "f1": [
+        0.9730294396961063,
+        0.018879243996038988
+       ],
+       "path_acc": [
+        0.9682539682539684,
+        0.02413843831415297
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9535714285714285,
+        0.005671676966244144
+       ],
+       "f1": [
+        0.9572233001278814,
+        0.005062457117060498
+       ],
+       "path_acc": [
+        0.9357142857142857,
+        0.006424332479002768
+       ],
+       "path_len": [
+        1.9154761904761906,
+        0.005933180345020618
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9679144385026739,
+        0.00663991442889716
+       ],
+       "f1": [
+        0.9679374389051809,
+        0.006604428221955972
+       ],
+       "path_acc": [
+        0.9518716577540106,
+        0.00663991442889716
+       ],
+       "path_len": [
+        1.0524064171122995,
+        0.01360777524861879
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9185567010309279,
+        0.011449258165764118
+       ],
+       "f1": [
+        0.9273649031380989,
+        0.007360237392276893
+       ],
+       "path_acc": [
+        0.8876288659793815,
+        0.005354900173626684
+       ],
+       "path_len": [
+        2.0618556701030926,
+        0.004525716665387204
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9869918699186991,
+        0.009029089773000935
+       ],
+       "f1": [
+        0.9880280567511557,
+        0.009396940754987126
+       ],
+       "path_acc": [
+        0.9869918699186991,
+        0.009029089773000935
+       ],
+       "path_len": [
+        2.996747967479675,
+        0.005529165696408688
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.438598108291626,
+      0.045001057194000715
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       12700.0,
+       832.933531559338
+      ]
+     }
+    }
+   }
+  },
+  {
+   "group": "q_alpha",
+   "algo": "q_learning",
+   "param": "alpha",
+   "label": "Step size alpha",
+   "default": "0.2",
+   "values": {
+    "0.05": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9,
+        0.024238806473948996
+       ],
+       "f1": [
+        0.9038980886480836,
+        0.023849895313217705
+       ],
+       "path_acc": [
+        0.8849206349206348,
+        0.021477332896836787
+       ],
+       "path_len": [
+        1.903174603174603,
+        0.027122196774243545
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        0.9978494623655914,
+        0.005970849688597399
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.8708333333333332,
+        0.034945743592986016
+       ],
+       "f1": [
+        0.8711309523809524,
+        0.0351939858560049
+       ],
+       "path_acc": [
+        0.8395833333333332,
+        0.041509879086967835
+       ],
+       "path_len": [
+        2.0916666666666663,
+        0.03814981904267831
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.7968253968253969,
+        0.1241820408609147
+       ],
+       "f1": [
+        0.8119642366785023,
+        0.12182577473650615
+       ],
+       "path_acc": [
+        0.7873015873015874,
+        0.11709838145733037
+       ],
+       "path_len": [
+        2.9492063492063494,
+        0.09795170866258657
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.871031746031746,
+        0.015385295998940202
+       ],
+       "f1": [
+        0.8788955761335714,
+        0.013415256361160716
+       ],
+       "path_acc": [
+        0.8456349206349207,
+        0.022268172702057616
+       ],
+       "path_len": [
+        1.9345238095238095,
+        0.02090450078773999
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9508021390374332,
+        0.00865738922304123
+       ],
+       "f1": [
+        0.9524041021367224,
+        0.009549494297774972
+       ],
+       "path_acc": [
+        0.932620320855615,
+        0.0100699288146975
+       ],
+       "path_len": [
+        1.0834224598930482,
+        0.010069928814697426
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.8412371134020619,
+        0.04733648677382583
+       ],
+       "f1": [
+        0.8518466985477294,
+        0.050078588143674885
+       ],
+       "path_acc": [
+        0.7989690721649485,
+        0.03813436645351132
+       ],
+       "path_len": [
+        2.105154639175258,
+        0.04187205189988857
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.7967479674796747,
+        0.114432804428871
+       ],
+       "f1": [
+        0.8098011687275888,
+        0.10827511217476711
+       ],
+       "path_acc": [
+        0.7869918699186992,
+        0.12143202661393193
+       ],
+       "path_len": [
+        2.9593495934959346,
+        0.04100539027260654
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.4856729030609133,
+      0.08919915590481295
+     ],
+     "to_threshold": {
+      "reached": 0,
+      "mean_ci": null
+     }
+    },
+    "0.2": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.976190476190476,
+        0.0034840834646233322
+       ],
+       "f1": [
+        0.9776813115409606,
+        0.004162769661227963
+       ],
+       "path_acc": [
+        0.965079365079365,
+        0.005397518894113121
+       ],
+       "path_len": [
+        1.8984126984126983,
+        0.0026987594470565604
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9520833333333334,
+        0.007084243548523548
+       ],
+       "f1": [
+        0.9520833333333334,
+        0.007084243548523548
+       ],
+       "path_acc": [
+        0.9229166666666666,
+        0.007084243548523548
+       ],
+       "path_len": [
+        2.0458333333333334,
+        0.007084243548523698
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9777777777777779,
+        0.017628222890144714
+       ],
+       "f1": [
+        0.9837411191797157,
+        0.01616200707416102
+       ],
+       "path_acc": [
+        0.9777777777777779,
+        0.017628222890144714
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9571428571428571,
+        0.004122423149538002
+       ],
+       "f1": [
+        0.9615137080473215,
+        0.005521168659776732
+       ],
+       "path_acc": [
+        0.9404761904761905,
+        0.002463619044055079
+       ],
+       "path_len": [
+        1.9091269841269842,
+        0.005340998814162552
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9700534759358289,
+        0.005938920011118299
+       ],
+       "f1": [
+        0.9700534759358289,
+        0.005938920011118299
+       ],
+       "path_acc": [
+        0.9540106951871656,
+        0.005938920011118298
+       ],
+       "path_len": [
+        1.0481283422459895,
+        0.00939025703834317
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9195876288659794,
+        0.012476539830768402
+       ],
+       "f1": [
+        0.9304576866432537,
+        0.01518453335858812
+       ],
+       "path_acc": [
+        0.8917525773195877,
+        0.0
+       ],
+       "path_len": [
+        2.047422680412371,
+        0.016566843148103187
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "f1": [
+        0.9975131516021042,
+        0.004549556961094689
+       ],
+       "path_acc": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.508958673477173,
+      0.09405246121031413
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       10600.0,
+       519.4253168417838
+      ]
+     }
+    },
+    "0.5": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9777777777777776,
+        0.005617915781675663
+       ],
+       "f1": [
+        0.9777777777777776,
+        0.005617915781675663
+       ],
+       "path_acc": [
+        0.9658730158730158,
+        0.005617915781675663
+       ],
+       "path_len": [
+        1.8976190476190475,
+        0.004122423149537952
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9541666666666666,
+        0.007084243548523548
+       ],
+       "f1": [
+        0.9541666666666666,
+        0.007084243548523548
+       ],
+       "path_acc": [
+        0.9229166666666666,
+        0.007084243548523548
+       ],
+       "path_len": [
+        2.04375,
+        0.010821360767537272
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.980952380952381,
+        0.02159007557645256
+       ],
+       "f1": [
+        0.980952380952381,
+        0.02159007557645256
+       ],
+       "path_acc": [
+        0.980952380952381,
+        0.02159007557645256
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9646825396825397,
+        0.004048139170584841
+       ],
+       "f1": [
+        0.9686398918541776,
+        0.003114270942259444
+       ],
+       "path_acc": [
+        0.9468253968253968,
+        0.004048139170584841
+       ],
+       "path_len": [
+        1.9047619047619044,
+        0.0030173047892692196
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9732620320855615,
+        0.0
+       ],
+       "f1": [
+        0.9732620320855615,
+        0.0
+       ],
+       "path_acc": [
+        0.9572192513368984,
+        0.0
+       ],
+       "path_len": [
+        1.0427807486631016,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9360824742268041,
+        0.008586943624323043
+       ],
+       "f1": [
+        0.9463634303840489,
+        0.00798145013614051
+       ],
+       "path_acc": [
+        0.9051546391752577,
+        0.008586943624323043
+       ],
+       "path_len": [
+        2.0412371134020617,
+        0.007838771205111493
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "f1": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "path_acc": [
+        0.9967479674796748,
+        0.005529165696408612
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.047619047619047616,
+        0.0
+       ],
+       "f1": [
+        0.08614053241534668,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6845238095238093,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.12834224598930483,
+        0.0
+       ],
+       "f1": [
+        0.21151282746123892,
+        3.8530916029980064e-17
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6149732620320854,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.0,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.6752577319587627,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.0,
+        0.0
+       ],
+       "f1": [
+        0.03139780164295166,
+        0.0
+       ],
+       "path_acc": [
+        0.0,
+        0.0
+       ],
+       "path_len": [
+        2.8048780487804876,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      2.526943063735962,
+      0.10473532683033314
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       9900.0,
+       920.8426664959908
+      ]
+     }
+    }
+   }
+  },
+  {
+   "group": "dqn_lr",
+   "algo": "dqn",
+   "param": "lr",
+   "label": "Learning rate",
+   "default": "0.001",
+   "values": {
+    "0.0003": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9992063492063492,
+        0.002203527861268082
+       ],
+       "f1": [
+        0.9992063492063492,
+        0.002203527861268082
+       ],
+       "path_acc": [
+        0.9968253968253968,
+        0.006424332479002768
+       ],
+       "path_len": [
+        1.880952380952381,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9979166666666666,
+        0.0057842606358287155
+       ],
+       "f1": [
+        0.9979166666666666,
+        0.0057842606358287155
+       ],
+       "path_acc": [
+        0.9916666666666668,
+        0.016863872757382322
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9972222222222221,
+        0.0037362632705326025
+       ],
+       "f1": [
+        0.9992870225013082,
+        0.0009541427503430412
+       ],
+       "path_acc": [
+        0.9936507936507937,
+        0.005340998814162483
+       ],
+       "path_len": [
+        1.873015873015873,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9967914438502674,
+        0.0036368309126110078
+       ],
+       "f1": [
+        0.9989304812834223,
+        0.0012122769708702854
+       ],
+       "path_acc": [
+        0.9925133689839573,
+        0.003636830912611007
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9979381443298969,
+        0.005724629082882029
+       ],
+       "f1": [
+        0.9994052339413164,
+        0.0016513353123698772
+       ],
+       "path_acc": [
+        0.9948453608247423,
+        0.011085696550608426
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9967479674796749,
+        0.009029089773000942
+       ],
+       "f1": [
+        0.9996426337889751,
+        0.0009922076673627672
+       ],
+       "path_acc": [
+        0.9934959349593496,
+        0.01805817954600188
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.9142857142857143,
+        0.04411873306555674
+       ],
+       "f1": [
+        0.9296255625331217,
+        0.030652731878537523
+       ],
+       "path_acc": [
+        0.884920634920635,
+        0.03540247139690509
+       ],
+       "path_len": [
+        1.888095238095238,
+        0.05854919072866519
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9711229946524064,
+        0.01731477844608236
+       ],
+       "f1": [
+        0.9754010695187165,
+        0.016666052946795216
+       ],
+       "path_acc": [
+        0.9090909090909092,
+        0.07599729425856559
+       ],
+       "path_len": [
+        1.1294117647058823,
+        0.15966198566616518
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9639175257731958,
+        0.01011981011070902
+       ],
+       "f1": [
+        0.9766476921814469,
+        0.006263741823171252
+       ],
+       "path_acc": [
+        0.9484536082474226,
+        0.01357714999616109
+       ],
+       "path_len": [
+        2.002061855670103,
+        0.00350560505493945
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.7495934959349593,
+        0.18162278350721967
+       ],
+       "f1": [
+        0.7858669205975004,
+        0.12402323707701492
+       ],
+       "path_acc": [
+        0.7479674796747967,
+        0.1843515938363147
+       ],
+       "path_len": [
+        2.861788617886179,
+        0.0
+       ]
+      }
+     },
+     "train_time": [
+      32.642151927948,
+      0.528703345027015
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       4000.0,
+       620.831999101882
+      ]
+     }
+    },
+    "0.001": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9952380952380953,
+        0.013221167167608553
+       ],
+       "f1": [
+        0.9972494172494173,
+        0.007636842014297028
+       ],
+       "path_acc": [
+        0.9920634920634921,
+        0.017068453419190718
+       ],
+       "path_len": [
+        1.880952380952381,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        0.9916666666666666,
+        0.014168487097047018
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.980952380952381,
+        0.052884668670434155
+       ],
+       "f1": [
+        0.9889976689976689,
+        0.03054736805718787
+       ],
+       "path_acc": [
+        0.980952380952381,
+        0.052884668670434155
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.996031746031746,
+        0.007593383866577086
+       ],
+       "f1": [
+        0.9983363858363858,
+        0.0035026170934838604
+       ],
+       "path_acc": [
+        0.9928571428571429,
+        0.011370075651336652
+       ],
+       "path_len": [
+        1.873015873015873,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9978609625668449,
+        0.0036368309126110078
+       ],
+       "f1": [
+        0.9992869875222816,
+        0.0012122769708702854
+       ],
+       "path_acc": [
+        0.9957219251336898,
+        0.00555535098226509
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9958762886597938,
+        0.0070112101098789
+       ],
+       "f1": [
+        0.9988104678826328,
+        0.0020224644547728347
+       ],
+       "path_acc": [
+        0.9907216494845361,
+        0.013116773048926333
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9934959349593496,
+        0.01805817954600188
+       ],
+       "f1": [
+        0.9961434229726912,
+        0.010707574410289574
+       ],
+       "path_acc": [
+        0.991869918699187,
+        0.022572724432502383
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.8480158730158731,
+        0.06906047558847707
+       ],
+       "f1": [
+        0.8684440674505591,
+        0.06171275719867641
+       ],
+       "path_acc": [
+        0.8003968253968253,
+        0.09977809202513824
+       ],
+       "path_len": [
+        1.9365079365079363,
+        0.13302402224628515
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9122994652406418,
+        0.09686085411037136
+       ],
+       "f1": [
+        0.9152109328579916,
+        0.0952498552775649
+       ],
+       "path_acc": [
+        0.8213903743315509,
+        0.19132864747925307
+       ],
+       "path_len": [
+        1.2395721925133691,
+        0.2897088334850191
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.8762886597938145,
+        0.052193110729320626
+       ],
+       "f1": [
+        0.9012114656645099,
+        0.05735628266234865
+       ],
+       "path_acc": [
+        0.8443298969072165,
+        0.07725598516053268
+       ],
+       "path_len": [
+        2.064948453608247,
+        0.0764832726638926
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.7056910569105691,
+        0.1960581135627426
+       ],
+       "f1": [
+        0.7456613106644092,
+        0.1621659596973811
+       ],
+       "path_acc": [
+        0.6991869918699187,
+        0.1945711235027253
+       ],
+       "path_len": [
+        2.7934959349593496,
+        0.11957153735675413
+       ]
+      }
+     },
+     "train_time": [
+      33.46548953056335,
+      0.7739840610004672
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       3300.0,
+       340.04369032912786
+      ]
+     }
+    },
+    "0.003": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9984126984126984,
+        0.0026987594470565604
+       ],
+       "f1": [
+        0.9984126984126984,
+        0.0026987594470565604
+       ],
+       "path_acc": [
+        0.996031746031746,
+        0.004927238088110158
+       ],
+       "path_len": [
+        1.880952380952381,
+        0.0
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9958333333333333,
+        0.00708424354852347
+       ],
+       "f1": [
+        0.9958333333333333,
+        0.00708424354852347
+       ],
+       "path_acc": [
+        0.9916666666666666,
+        0.010821360767537171
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        0.9968253968253968,
+        0.00881411144507239
+       ],
+       "path_len": [
+        3.0,
+        0.0
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9952380952380953,
+        0.005108669182398945
+       ],
+       "f1": [
+        0.9975905267571934,
+        0.002346074297119974
+       ],
+       "path_acc": [
+        0.9904761904761905,
+        0.007672897907833796
+       ],
+       "path_len": [
+        1.8722222222222222,
+        0.0013493797235282802
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9978609625668449,
+        0.0036368309126110078
+       ],
+       "f1": [
+        0.9992869875222816,
+        0.0012122769708702854
+       ],
+       "path_acc": [
+        0.9914438502673797,
+        0.014547323650443953
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9938144329896907,
+        0.0053549001736266175
+       ],
+       "f1": [
+        0.9973485849774508,
+        0.002056284925534952
+       ],
+       "path_acc": [
+        0.9876288659793815,
+        0.008586943624323082
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9934959349593495,
+        0.013162047030152073
+       ],
+       "f1": [
+        0.9953929539295393,
+        0.008378640711151254
+       ],
+       "path_acc": [
+        0.9934959349593495,
+        0.013162047030152073
+       ],
+       "path_len": [
+        2.996747967479675,
+        0.005529165696408688
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.7174603174603176,
+        0.14847878598064068
+       ],
+       "f1": [
+        0.7387858140576957,
+        0.14686182671870068
+       ],
+       "path_acc": [
+        0.7059523809523809,
+        0.147461543170045
+       ],
+       "path_len": [
+        1.8507936507936507,
+        0.14107741885235206
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.881283422459893,
+        0.09441762200238914
+       ],
+       "f1": [
+        0.8995418515568703,
+        0.09687768441733312
+       ],
+       "path_acc": [
+        0.8695187165775401,
+        0.1080491793924906
+       ],
+       "path_len": [
+        1.1572192513368984,
+        0.18988297857088676
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.7041237113402061,
+        0.1989051187259517
+       ],
+       "f1": [
+        0.7123970198961885,
+        0.20118856333065213
+       ],
+       "path_acc": [
+        0.688659793814433,
+        0.196000632704603
+       ],
+       "path_len": [
+        2.105154639175258,
+        0.0920402153860239
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.4894308943089431,
+        0.33597739265498594
+       ],
+       "f1": [
+        0.5360057088136855,
+        0.33550201206097074
+       ],
+       "path_acc": [
+        0.4845528455284553,
+        0.3354613679862329
+       ],
+       "path_len": [
+        2.504065040650407,
+        0.6188797246956692
+       ]
+      }
+     },
+     "train_time": [
+      34.59019408226013,
+      1.0644786021953418
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       3500.0,
+       981.6215807387786
+      ]
+     }
+    }
+   }
+  },
+  {
+   "group": "reinforce_entropy",
+   "algo": "reinforce",
+   "param": "entropy_coef",
+   "label": "Entropy coefficient",
+   "default": "0.1",
+   "values": {
+    "0.0": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.8595238095238095,
+        0.1748857203658674
+       ],
+       "f1": [
+        0.8758432085817672,
+        0.15869265944931407
+       ],
+       "path_acc": [
+        0.8571428571428571,
+        0.17884584715781596
+       ],
+       "path_len": [
+        1.7468253968253968,
+        0.3120035162572861
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9225806451612903,
+        0.08775321040751687
+       ],
+       "f1": [
+        0.9311827956989246,
+        0.0780028536955706
+       ],
+       "path_acc": [
+        0.9225806451612903,
+        0.08775321040751687
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9458333333333334,
+        0.12882160093395106
+       ],
+       "f1": [
+        0.9467592592592592,
+        0.12945172686509354
+       ],
+       "path_acc": [
+        0.9395833333333334,
+        0.139123192650255
+       ],
+       "path_len": [
+        1.9541666666666664,
+        0.12015400568033456
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.634920634920635,
+        0.44618038555137496
+       ],
+       "f1": [
+        0.6860888837097852,
+        0.38501594654523064
+       ],
+       "path_acc": [
+        0.634920634920635,
+        0.44618038555137496
+       ],
+       "path_len": [
+        2.5333333333333337,
+        1.0651590202914003
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.8603174603174603,
+        0.16543527486248336
+       ],
+       "f1": [
+        0.8761835832368305,
+        0.1490823647962417
+       ],
+       "path_acc": [
+        0.8460317460317459,
+        0.1672868081363257
+       ],
+       "path_len": [
+        1.7349206349206348,
+        0.30020085123526663
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9283422459893048,
+        0.07521003844461653
+       ],
+       "f1": [
+        0.934795008912656,
+        0.07193911401642072
+       ],
+       "path_acc": [
+        0.8941176470588236,
+        0.0897494418029218
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.931958762886598,
+        0.11434937637125529
+       ],
+       "f1": [
+        0.9418610255723658,
+        0.11672555347229512
+       ],
+       "path_acc": [
+        0.9288659793814433,
+        0.11281659445220749
+       ],
+       "path_len": [
+        1.9577319587628863,
+        0.11735489619908197
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.6439024390243903,
+        0.45119482764506
+       ],
+       "f1": [
+        0.6834863440947723,
+        0.38164329854286333
+       ],
+       "path_acc": [
+        0.6422764227642277,
+        0.4506637507928146
+       ],
+       "path_len": [
+        2.5008130081300814,
+        1.045572884132501
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.7202380952380952,
+        0.1380835947608418
+       ],
+       "f1": [
+        0.7381453660023779,
+        0.12172463625051226
+       ],
+       "path_acc": [
+        0.7079365079365079,
+        0.1430215201300734
+       ],
+       "path_len": [
+        1.5928571428571427,
+        0.2344997828559566
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9229946524064172,
+        0.07920724950131623
+       ],
+       "f1": [
+        0.9284848484848485,
+        0.07747758764747856
+       ],
+       "path_acc": [
+        0.8930481283422461,
+        0.08796320461334896
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.775257731958763,
+        0.12316270399341266
+       ],
+       "f1": [
+        0.7847140894430551,
+        0.11855703316317748
+       ],
+       "path_acc": [
+        0.7721649484536084,
+        0.12272955909651555
+       ],
+       "path_len": [
+        1.8494845360824743,
+        0.049036719616747174
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.3252032520325203,
+        0.3329763782842833
+       ],
+       "f1": [
+        0.3753175971266596,
+        0.2771861671188233
+       ],
+       "path_acc": [
+        0.3252032520325203,
+        0.3329763782842833
+       ],
+       "path_len": [
+        2.089430894308943,
+        0.9108590783036391
+       ]
+      }
+     },
+     "train_time": [
+      23.187557554244997,
+      1.0005501729749353
+     ],
+     "to_threshold": {
+      "reached": 1,
+      "mean_ci": [
+       16000.0,
+       null
+      ]
+     }
+    },
+    "0.01": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.8968253968253969,
+        0.06536719996403817
+       ],
+       "f1": [
+        0.9099218817836482,
+        0.04961217294292458
+       ],
+       "path_acc": [
+        0.8944444444444445,
+        0.0653300489522484
+       ],
+       "path_len": [
+        1.857936507936508,
+        0.028603455271388564
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9075268817204302,
+        0.11154467739580623
+       ],
+       "f1": [
+        0.9169892473118277,
+        0.1007335018117029
+       ],
+       "path_acc": [
+        0.9075268817204302,
+        0.11154467739580623
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9666666666666668,
+        0.060250786838820375
+       ],
+       "f1": [
+        0.9688390313390313,
+        0.06071280548951607
+       ],
+       "path_acc": [
+        0.9604166666666666,
+        0.06428080880982236
+       ],
+       "path_len": [
+        1.9770833333333335,
+        0.06362686699411606
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.7746031746031745,
+        0.16919880191250863
+       ],
+       "f1": [
+        0.8097105904909899,
+        0.11752881855026494
+       ],
+       "path_acc": [
+        0.7746031746031745,
+        0.16919880191250863
+       ],
+       "path_len": [
+        2.942857142857143,
+        0.05325065690359778
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.89484126984127,
+        0.06032094633824494
+       ],
+       "f1": [
+        0.9081968287878611,
+        0.04468337849825034
+       ],
+       "path_acc": [
+        0.8801587301587303,
+        0.06611960645288595
+       ],
+       "path_len": [
+        1.847222222222222,
+        0.03183697439513627
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9165775401069519,
+        0.08903429541153864
+       ],
+       "f1": [
+        0.9246345811051693,
+        0.08307140658298014
+       ],
+       "path_acc": [
+        0.8823529411764707,
+        0.10307919156241668
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9463917525773196,
+        0.05945765229542328
+       ],
+       "f1": [
+        0.9591183693075944,
+        0.056732780068868005
+       ],
+       "path_acc": [
+        0.9422680412371134,
+        0.062284122269785025
+       ],
+       "path_len": [
+        1.9814432989690722,
+        0.05516921011247829
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.7804878048780488,
+        0.15159059259263624
+       ],
+       "f1": [
+        0.8028908243637559,
+        0.11139427039932204
+       ],
+       "path_acc": [
+        0.7788617886178862,
+        0.15547348012192289
+       ],
+       "path_len": [
+        2.923577235772358,
+        0.07404404147647003
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.7527777777777779,
+        0.08616681502169302
+       ],
+       "f1": [
+        0.7628652692265858,
+        0.08177925985143274
+       ],
+       "path_acc": [
+        0.7388888888888889,
+        0.09086380129508283
+       ],
+       "path_len": [
+        1.7194444444444443,
+        0.06757235942972473
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9219251336898395,
+        0.0649898054704791
+       ],
+       "f1": [
+        0.9283778966131907,
+        0.061755844814778346
+       ],
+       "path_acc": [
+        0.8877005347593583,
+        0.0794018280526331
+       ],
+       "path_len": [
+        1.0053475935828877,
+        0.014847300027795747
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.8422680412371133,
+        0.022446824694149995
+       ],
+       "f1": [
+        0.8520326357306736,
+        0.023459329149633265
+       ],
+       "path_acc": [
+        0.8391752577319587,
+        0.021892496551272265
+       ],
+       "path_len": [
+        1.9412371134020616,
+        0.10196430607732139
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.3544715447154472,
+        0.2601843101347466
+       ],
+       "f1": [
+        0.37059429017708856,
+        0.25449565991996087
+       ],
+       "path_acc": [
+        0.3544715447154472,
+        0.2601843101347466
+       ],
+       "path_len": [
+        2.4552845528455287,
+        0.20340517331282895
+       ]
+      }
+     },
+     "train_time": [
+      23.82657175064087,
+      0.708149998492151
+     ],
+     "to_threshold": {
+      "reached": 0,
+      "mean_ci": null
+     }
+    },
+    "0.05": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.9817460317460318,
+        0.015813287271225857
+       ],
+       "f1": [
+        0.9833726767060101,
+        0.016001254802353555
+       ],
+       "path_acc": [
+        0.9793650793650794,
+        0.015345795815667534
+       ],
+       "path_len": [
+        1.8777777777777778,
+        0.008814111445072327
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9979166666666668,
+        0.0057842606358287155
+       ],
+       "f1": [
+        0.9979166666666668,
+        0.0057842606358287155
+       ],
+       "path_acc": [
+        0.9916666666666666,
+        0.010821360767537175
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9301587301587301,
+        0.06010422669268973
+       ],
+       "f1": [
+        0.9366653099986433,
+        0.06073175395055644
+       ],
+       "path_acc": [
+        0.9301587301587301,
+        0.06010422669268973
+       ],
+       "path_len": [
+        2.9873015873015873,
+        0.03525644578028956
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9757936507936508,
+        0.01903534349612805
+       ],
+       "f1": [
+        0.9794974262691349,
+        0.01848787010056942
+       ],
+       "path_acc": [
+        0.9678571428571429,
+        0.019035343496128038
+       ],
+       "path_len": [
+        1.8674603174603175,
+        0.015424695028876573
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9946524064171122,
+        1.5412366411992026e-16
+       ],
+       "f1": [
+        0.9982174688057042,
+        0.0
+       ],
+       "path_acc": [
+        0.9732620320855615,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9814432989690722,
+        0.0057246290828820885
+       ],
+       "f1": [
+        0.9861793189628243,
+        0.0044461240378465446
+       ],
+       "path_acc": [
+        0.9814432989690722,
+        0.0057246290828820885
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9382113821138212,
+        0.07369916749420345
+       ],
+       "f1": [
+        0.9404979536112965,
+        0.0735484416957553
+       ],
+       "path_acc": [
+        0.9382113821138212,
+        0.07369916749420345
+       ],
+       "path_len": [
+        2.977235772357724,
+        0.06320362841100664
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.8253968253968254,
+        0.08053057792935378
+       ],
+       "f1": [
+        0.8311432277897332,
+        0.08011485279879128
+       ],
+       "path_acc": [
+        0.8158730158730159,
+        0.08053811436453281
+       ],
+       "path_len": [
+        1.7313492063492064,
+        0.07662211690928121
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9871657754010694,
+        0.017314778446082396
+       ],
+       "f1": [
+        0.9907308377896614,
+        0.017314778446082403
+       ],
+       "path_acc": [
+        0.9657754010695188,
+        0.017314778446082396
+       ],
+       "path_len": [
+        1.0053475935828877,
+        0.014847300027795747
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.8731958762886597,
+        0.12948612411809693
+       ],
+       "f1": [
+        0.881708269929088,
+        0.12790009034735658
+       ],
+       "path_acc": [
+        0.8690721649484535,
+        0.13113649635845012
+       ],
+       "path_len": [
+        1.9494845360824744,
+        0.08300712170178971
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.5040650406504066,
+        0.20725154036621699
+       ],
+       "f1": [
+        0.50876516888712,
+        0.2016061827434029
+       ],
+       "path_acc": [
+        0.5040650406504066,
+        0.20725154036621699
+       ],
+       "path_len": [
+        2.491056910569106,
+        0.35751946249171584
+       ]
+      }
+     },
+     "train_time": [
+      24.366368341445924,
+      0.7296351810481212
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       12800.0,
+       1127.79733314952
+      ]
+     }
+    },
+    "0.1": {
+     "n": 5,
+     "valid": {
+      "all": {
+       "exact": [
+        0.98015873015873,
+        0.026072493263089774
+       ],
+       "f1": [
+        0.9841755334612478,
+        0.023071473749505148
+       ],
+       "path_acc": [
+        0.9785714285714284,
+        0.024537447796943057
+       ],
+       "path_len": [
+        1.876984126984127,
+        0.00853422670959533
+       ]
+      },
+      "hop1": {
+       "exact": [
+        1.0,
+        0.0
+       ],
+       "f1": [
+        1.0,
+        0.0
+       ],
+       "path_acc": [
+        1.0,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9875,
+        0.016863872757382332
+       ],
+       "f1": [
+        0.9893518518518519,
+        0.015323944799701408
+       ],
+       "path_acc": [
+        0.9833333333333334,
+        0.0115685212716575
+       ],
+       "path_len": [
+        1.9979166666666663,
+        0.005784260635828777
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9396825396825397,
+        0.08291825860511526
+       ],
+       "f1": [
+        0.9529278834040739,
+        0.07322549266739291
+       ],
+       "path_acc": [
+        0.9396825396825397,
+        0.08291825860511526
+       ],
+       "path_len": [
+        2.9873015873015873,
+        0.03525644578028956
+       ]
+      }
+     },
+     "test": {
+      "all": {
+       "exact": [
+        0.9813492063492063,
+        0.018971466324401286
+       ],
+       "f1": [
+        0.9853298535161279,
+        0.01806682510234912
+       ],
+       "path_acc": [
+        0.9734126984126984,
+        0.018971466324401297
+       ],
+       "path_len": [
+        1.867063492063492,
+        0.015186767733154171
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9946524064171122,
+        1.5412366411992026e-16
+       ],
+       "f1": [
+        0.9982174688057042,
+        0.0
+       ],
+       "path_acc": [
+        0.9732620320855615,
+        0.0
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.9835051546391753,
+        0.009493223365938075
+       ],
+       "f1": [
+        0.9882724148703531,
+        0.006395282601241723
+       ],
+       "path_acc": [
+        0.9835051546391753,
+        0.009493223365938075
+       ],
+       "path_len": [
+        2.0,
+        0.0
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.9577235772357724,
+        0.07864902137999602
+       ],
+       "f1": [
+        0.9610953741513283,
+        0.07834535425437641
+       ],
+       "path_acc": [
+        0.9577235772357724,
+        0.07864902137999602
+       ],
+       "path_len": [
+        2.975609756097561,
+        0.06222870680902214
+       ]
+      }
+     },
+     "test_new": {
+      "all": {
+       "exact": [
+        0.821031746031746,
+        0.0743670249862343
+       ],
+       "f1": [
+        0.8272155175995423,
+        0.07421736112805165
+       ],
+       "path_acc": [
+        0.8111111111111111,
+        0.07436702498623436
+       ],
+       "path_len": [
+        1.732142857142857,
+        0.09825177144573147
+       ]
+      },
+      "hop1": {
+       "exact": [
+        0.9914438502673797,
+        0.0036368309126110078
+       ],
+       "f1": [
+        0.9950089126559716,
+        0.0036368309126109323
+       ],
+       "path_acc": [
+        0.9700534759358289,
+        0.0036368309126110078
+       ],
+       "path_len": [
+        1.0,
+        0.0
+       ]
+      },
+      "hop2": {
+       "exact": [
+        0.8958762886597939,
+        0.07765264694220365
+       ],
+       "f1": [
+        0.9068999942894189,
+        0.07734161976340015
+       ],
+       "path_acc": [
+        0.8907216494845361,
+        0.07765264694220365
+       ],
+       "path_len": [
+        1.950515463917526,
+        0.08413452131854711
+       ]
+      },
+      "hop3": {
+       "exact": [
+        0.4439024390243903,
+        0.29009244394256073
+       ],
+       "f1": [
+        0.4464337830191488,
+        0.29123410937453625
+       ],
+       "path_acc": [
+        0.4439024390243903,
+        0.29009244394256073
+       ],
+       "path_len": [
+        2.5008130081300814,
+        0.37653848435444326
+       ]
+      }
+     },
+     "train_time": [
+      25.33285274505615,
+      0.49609183980025917
+     ],
+     "to_threshold": {
+      "reached": 5,
+      "mean_ci": [
+       10900.0,
+       1415.714776982272
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "gamma": {
+  "q_learning": {
+   "0.9": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.976190476190476,
+       0.0034840834646233322
+      ],
+      "f1": [
+       0.9776813115409606,
+       0.004162769661227963
+      ],
+      "path_acc": [
+       0.965079365079365,
+       0.005397518894113121
+      ],
+      "path_len": [
+       1.8984126984126983,
+       0.0026987594470565604
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9520833333333334,
+       0.007084243548523548
+      ],
+      "f1": [
+       0.9520833333333334,
+       0.007084243548523548
+      ],
+      "path_acc": [
+       0.9229166666666666,
+       0.007084243548523548
+      ],
+      "path_len": [
+       2.0458333333333334,
+       0.007084243548523698
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9777777777777779,
+       0.017628222890144714
+      ],
+      "f1": [
+       0.9837411191797157,
+       0.01616200707416102
+      ],
+      "path_acc": [
+       0.9777777777777779,
+       0.017628222890144714
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9571428571428571,
+       0.004122423149538002
+      ],
+      "f1": [
+       0.9615137080473215,
+       0.005521168659776732
+      ],
+      "path_acc": [
+       0.9404761904761905,
+       0.002463619044055079
+      ],
+      "path_len": [
+       1.9091269841269842,
+       0.005340998814162552
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9700534759358289,
+       0.005938920011118299
+      ],
+      "f1": [
+       0.9700534759358289,
+       0.005938920011118299
+      ],
+      "path_acc": [
+       0.9540106951871656,
+       0.005938920011118298
+      ],
+      "path_len": [
+       1.0481283422459895,
+       0.00939025703834317
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9195876288659794,
+       0.012476539830768402
+      ],
+      "f1": [
+       0.9304576866432537,
+       0.01518453335858812
+      ],
+      "path_acc": [
+       0.8917525773195877,
+       0.0
+      ],
+      "path_len": [
+       2.047422680412371,
+       0.016566843148103187
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9967479674796748,
+       0.005529165696408612
+      ],
+      "f1": [
+       0.9975131516021042,
+       0.004549556961094689
+      ],
+      "path_acc": [
+       0.9967479674796748,
+       0.005529165696408612
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.047619047619047616,
+       0.0
+      ],
+      "f1": [
+       0.08614053241534668,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6845238095238093,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.12834224598930483,
+       0.0
+      ],
+      "f1": [
+       0.21151282746123892,
+       3.8530916029980064e-17
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6149732620320854,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6752577319587627,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.03139780164295166,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.8048780487804876,
+       0.0
+      ]
+     }
+    },
+    "train_time": [
+     2.508958673477173,
+     0.09405246121031413
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      10600.0,
+      519.4253168417838
+     ]
+    }
+   },
+   "1.0": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.9880952380952381,
+       0.0
+      ],
+      "f1": [
+       0.9880952380952381,
+       0.0
+      ],
+      "path_acc": [
+       0.9880952380952381,
+       0.0
+      ],
+      "path_len": [
+       1.896031746031746,
+       0.002203527861268082
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.989247311827957,
+       0.0
+      ],
+      "f1": [
+       0.989247311827957,
+       0.0
+      ],
+      "path_acc": [
+       0.989247311827957,
+       0.0
+      ],
+      "path_len": [
+       1.021505376344086,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9791666666666666,
+       0.0
+      ],
+      "f1": [
+       0.9791666666666666,
+       0.0
+      ],
+      "path_acc": [
+       0.9791666666666666,
+       0.0
+      ],
+      "path_len": [
+       2.01875,
+       0.005784260635828901
+      ]
+     },
+     "hop3": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9746031746031745,
+       0.001101763930634041
+      ],
+      "f1": [
+       0.9754112856628581,
+       0.002238020821012449
+      ],
+      "path_acc": [
+       0.9742063492063492,
+       0.0
+      ],
+      "path_len": [
+       1.9067460317460316,
+       0.0030173047892692196
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.958288770053476,
+       0.002969460005559087
+      ],
+      "f1": [
+       0.9598834067646498,
+       0.006200862234967125
+      ],
+      "path_acc": [
+       0.9572192513368984,
+       0.0
+      ],
+      "path_len": [
+       1.0716577540106953,
+       0.008908380016677448
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9742268041237112,
+       1.5412366411992026e-16
+      ],
+      "f1": [
+       0.9747891283973757,
+       0.0015612624771496888
+      ],
+      "path_acc": [
+       0.9742268041237112,
+       1.5412366411992026e-16
+      ],
+      "path_len": [
+       2.0185567010309278,
+       0.00350560505493945
+      ]
+     },
+     "hop3": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.047619047619047616,
+       0.0
+      ],
+      "f1": [
+       0.08614053241534668,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6845238095238093,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.12834224598930483,
+       0.0
+      ],
+      "f1": [
+       0.21151282746123892,
+       3.8530916029980064e-17
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6149732620320854,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.0,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.6752577319587627,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.0,
+       0.0
+      ],
+      "f1": [
+       0.03139780164295166,
+       0.0
+      ],
+      "path_acc": [
+       0.0,
+       0.0
+      ],
+      "path_len": [
+       2.8048780487804876,
+       0.0
+      ]
+     }
+    },
+    "train_time": [
+     2.49001407623291,
+     0.12539082804294813
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      9300.0,
+      555.2890210395586
+     ]
+    }
+   }
+  },
+  "dqn": {
+   "0.9": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.9952380952380953,
+       0.013221167167608553
+      ],
+      "f1": [
+       0.9972494172494173,
+       0.007636842014297028
+      ],
+      "path_acc": [
+       0.9920634920634921,
+       0.017068453419190718
+      ],
+      "path_len": [
+       1.880952380952381,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       1.0,
+       0.0
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       0.9916666666666666,
+       0.014168487097047018
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.980952380952381,
+       0.052884668670434155
+      ],
+      "f1": [
+       0.9889976689976689,
+       0.03054736805718787
+      ],
+      "path_acc": [
+       0.980952380952381,
+       0.052884668670434155
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.996031746031746,
+       0.007593383866577086
+      ],
+      "f1": [
+       0.9983363858363858,
+       0.0035026170934838604
+      ],
+      "path_acc": [
+       0.9928571428571429,
+       0.011370075651336652
+      ],
+      "path_len": [
+       1.873015873015873,
+       0.0
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9978609625668449,
+       0.0036368309126110078
+      ],
+      "f1": [
+       0.9992869875222816,
+       0.0012122769708702854
+      ],
+      "path_acc": [
+       0.9957219251336898,
+       0.00555535098226509
+      ],
+      "path_len": [
+       1.0,
+       0.0
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9958762886597938,
+       0.0070112101098789
+      ],
+      "f1": [
+       0.9988104678826328,
+       0.0020224644547728347
+      ],
+      "path_acc": [
+       0.9907216494845361,
+       0.013116773048926333
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9934959349593496,
+       0.01805817954600188
+      ],
+      "f1": [
+       0.9961434229726912,
+       0.010707574410289574
+      ],
+      "path_acc": [
+       0.991869918699187,
+       0.022572724432502383
+      ],
+      "path_len": [
+       3.0,
+       0.0
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.8480158730158731,
+       0.06906047558847707
+      ],
+      "f1": [
+       0.8684440674505591,
+       0.06171275719867641
+      ],
+      "path_acc": [
+       0.8003968253968253,
+       0.09977809202513824
+      ],
+      "path_len": [
+       1.9365079365079363,
+       0.13302402224628515
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9122994652406418,
+       0.09686085411037136
+      ],
+      "f1": [
+       0.9152109328579916,
+       0.0952498552775649
+      ],
+      "path_acc": [
+       0.8213903743315509,
+       0.19132864747925307
+      ],
+      "path_len": [
+       1.2395721925133691,
+       0.2897088334850191
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.8762886597938145,
+       0.052193110729320626
+      ],
+      "f1": [
+       0.9012114656645099,
+       0.05735628266234865
+      ],
+      "path_acc": [
+       0.8443298969072165,
+       0.07725598516053268
+      ],
+      "path_len": [
+       2.064948453608247,
+       0.0764832726638926
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.7056910569105691,
+       0.1960581135627426
+      ],
+      "f1": [
+       0.7456613106644092,
+       0.1621659596973811
+      ],
+      "path_acc": [
+       0.6991869918699187,
+       0.1945711235027253
+      ],
+      "path_len": [
+       2.7934959349593496,
+       0.11957153735675413
+      ]
+     }
+    },
+    "train_time": [
+     33.46548953056335,
+     0.7739840610004672
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      3300.0,
+      340.04369032912786
+     ]
+    }
+   },
+   "1.0": {
+    "n": 5,
+    "valid": {
+     "all": {
+      "exact": [
+       0.9968253968253968,
+       0.006424332479002768
+      ],
+      "f1": [
+       0.9972222222222221,
+       0.006424332479002768
+      ],
+      "path_acc": [
+       0.9873015873015873,
+       0.004122423149538018
+      ],
+      "path_len": [
+       1.8896825396825399,
+       0.01790154497062724
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9978494623655914,
+       0.0059708496885974
+      ],
+      "f1": [
+       0.9989247311827956,
+       0.0029854248442987
+      ],
+      "path_acc": [
+       0.9849462365591398,
+       0.017912549065792198
+      ],
+      "path_len": [
+       1.0301075268817204,
+       0.035825098131584396
+      ]
+     },
+     "hop2": {
+      "exact": [
+       1.0,
+       0.0
+      ],
+      "f1": [
+       1.0,
+       0.0
+      ],
+      "path_acc": [
+       0.9875,
+       0.014168487097047018
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9904761904761905,
+       0.026442334335217105
+      ],
+      "f1": [
+       0.9904761904761905,
+       0.026442334335217105
+      ],
+      "path_acc": [
+       0.9904761904761905,
+       0.026442334335217105
+      ],
+      "path_len": [
+       2.9904761904761905,
+       0.02644233433521698
+      ]
+     }
+    },
+    "test": {
+     "all": {
+      "exact": [
+       0.9924603174603174,
+       0.002061211574768976
+      ],
+      "f1": [
+       0.9962175610985134,
+       0.0025040625185315055
+      ],
+      "path_acc": [
+       0.98015873015873,
+       0.007593383866577142
+      ],
+      "path_len": [
+       1.89484126984127,
+       0.029097833627182858
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9925133689839573,
+       0.010069928814697511
+      ],
+      "f1": [
+       0.9958407605466428,
+       0.004074458443911074
+      ],
+      "path_acc": [
+       0.9668449197860962,
+       0.035571602521987836
+      ],
+      "path_len": [
+       1.0620320855614973,
+       0.07282748227047317
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.9938144329896907,
+       0.0070112101098789
+      ],
+      "f1": [
+       0.9982157018239493,
+       0.0020224644547728347
+      ],
+      "path_acc": [
+       0.9896907216494846,
+       0.011973920800954583
+      ],
+      "path_len": [
+       2.0,
+       0.0
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.9902439024390244,
+       0.01805817954600188
+      ],
+      "f1": [
+       0.9936388814437596,
+       0.016449115447459785
+      ],
+      "path_acc": [
+       0.9853658536585366,
+       0.025135922133453847
+      ],
+      "path_len": [
+       2.995121951219512,
+       0.013543634659501442
+      ]
+     }
+    },
+    "test_new": {
+     "all": {
+      "exact": [
+       0.875,
+       0.10031498572414214
+      ],
+      "f1": [
+       0.8865540344783674,
+       0.0799331920678385
+      ],
+      "path_acc": [
+       0.8436507936507937,
+       0.14215957146513433
+      ],
+      "path_len": [
+       1.9361111111111113,
+       0.11686490564227742
+      ]
+     },
+     "hop1": {
+      "exact": [
+       0.9636363636363636,
+       0.07488693192310199
+      ],
+      "f1": [
+       0.9672573485722274,
+       0.07496375560728676
+      ],
+      "path_acc": [
+       0.897326203208556,
+       0.1761392967272177
+      ],
+      "path_len": [
+       1.188235294117647,
+       0.3209009574376796
+      ]
+     },
+     "hop2": {
+      "exact": [
+       0.8587628865979381,
+       0.11806830639442271
+      ],
+      "f1": [
+       0.8734027769213351,
+       0.10368073349481848
+      ],
+      "path_acc": [
+       0.8422680412371134,
+       0.13066708846973535
+      ],
+      "path_len": [
+       2.0948453608247424,
+       0.08665299772970157
+      ]
+     },
+     "hop3": {
+      "exact": [
+       0.7658536585365854,
+       0.2551217208552985
+      ],
+      "f1": [
+       0.784601385945948,
+       0.2080548085977752
+      ],
+      "path_acc": [
+       0.7642276422764228,
+       0.2596353974766206
+      ],
+      "path_len": [
+       2.8227642276422764,
+       0.10834907727601154
+      ]
+     }
+    },
+    "train_time": [
+     34.66756372451782,
+     0.6688927605552669
+    ],
+    "to_threshold": {
+     "reached": 5,
+     "mean_ci": [
+      3300.0,
+      707.857388491136
+     ]
+    }
+   }
+  }
+ },
+ "example": {
+  "question": "who directed the movies starring [Susan Sarandon]",
+  "topic": "Susan Sarandon",
+  "path": [
+   "starred_actors^-1",
+   "directed_by"
+  ],
+  "answers": [
+   "George Miller",
+   "George Roy Hill",
+   "Louis Malle"
+  ],
+  "movies": [
+   {
+    "movie": "Atlantic City",
+    "directors": [
+     "Louis Malle"
+    ]
+   },
+   {
+    "movie": "The Great Waldo Pepper",
+    "directors": [
+     "George Roy Hill"
+    ]
+   },
+   {
+    "movie": "The Witches of Eastwick",
+    "directors": [
+     "George Miller"
+    ]
+   }
+  ]
+ }
+}

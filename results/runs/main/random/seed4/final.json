@@ -1,0 +1,727 @@
+{
+ "algo": "random",
+ "seed": 4,
+ "valid": {
+  "summary": {
+   "all": {
+    "exact": 0.06746031746031746,
+    "f1": 0.09177923495984856,
+    "path_acc": 0.06746031746031746,
+    "path_len": 2.011904761904762,
+    "n": 252
+   },
+   "hop1": {
+    "exact": 0.08602150537634409,
+    "f1": 0.12394630459146586,
+    "path_acc": 0.08602150537634409,
+    "path_len": 2.0,
+    "n": 93
+   },
+   "hop2": {
+    "exact": 0.09375,
+    "f1": 0.0974264705882353,
+    "path_acc": 0.09375,
+    "path_len": 2.0729166666666665,
+    "n": 96
+   },
+   "hop3": {
+    "exact": 0.0,
+    "f1": 0.03568920168896705,
+    "path_acc": 0.0,
+    "path_len": 1.9365079365079365,
+    "n": 63
+   }
+  },
+  "by_type": {
+   "movie_to_director": {
+    "exact": 0.08333333333333333,
+    "f1": 0.08333333333333333,
+    "path_acc": 0.08333333333333333,
+    "path_len": 1.8333333333333333,
+    "n": 12,
+    "top_path": "starred_actors",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_writer": {
+    "exact": 0.08333333333333333,
+    "f1": 0.08333333333333333,
+    "path_acc": 0.08333333333333333,
+    "path_len": 1.75,
+    "n": 12,
+    "top_path": "release_year",
+    "top_path_share": 0.25
+   },
+   "movie_to_actor": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.75,
+    "n": 12,
+    "top_path": "release_year",
+    "top_path_share": 0.25
+   },
+   "movie_to_genre": {
+    "exact": 0.25,
+    "f1": 0.25,
+    "path_acc": 0.25,
+    "path_len": 2.0,
+    "n": 12,
+    "top_path": "written_by > written_by^-1",
+    "top_path_share": 0.3333333333333333
+   },
+   "movie_to_year": {
+    "exact": 0.0,
+    "f1": 0.009259259259259259,
+    "path_acc": 0.0,
+    "path_len": 2.0,
+    "n": 12,
+    "top_path": "written_by",
+    "top_path_share": 0.16666666666666666
+   },
+   "director_to_movie": {
+    "exact": 0.2222222222222222,
+    "f1": 0.35185185185185186,
+    "path_acc": 0.2222222222222222,
+    "path_len": 2.111111111111111,
+    "n": 9,
+    "top_path": "directed_by^-1 > directed_by",
+    "top_path_share": 0.3333333333333333
+   },
+   "writer_to_movie": {
+    "exact": 0.0,
+    "f1": 0.04708994708994709,
+    "path_acc": 0.0,
+    "path_len": 2.25,
+    "n": 12,
+    "top_path": "written_by^-1 > starred_actors",
+    "top_path_share": 0.3333333333333333
+   },
+   "actor_to_movie": {
+    "exact": 0.08333333333333333,
+    "f1": 0.22367909867909866,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.3333333333333335,
+    "n": 12,
+    "top_path": "starred_actors^-1 > starred_actors > starred_actors^-1",
+    "top_path_share": 0.25
+   },
+   "director_to_movie_to_actor": {
+    "exact": 0.2222222222222222,
+    "f1": 0.2222222222222222,
+    "path_acc": 0.2222222222222222,
+    "path_len": 2.4444444444444446,
+    "n": 9,
+    "top_path": "directed_by^-1 > has_genre > has_genre^-1",
+    "top_path_share": 0.3333333333333333
+   },
+   "director_to_movie_to_genre": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 2.111111111111111,
+    "n": 9,
+    "top_path": "directed_by^-1 > written_by",
+    "top_path_share": 0.2222222222222222
+   },
+   "director_to_movie_to_year": {
+    "exact": 0.1111111111111111,
+    "f1": 0.1111111111111111,
+    "path_acc": 0.1111111111111111,
+    "path_len": 1.7777777777777777,
+    "n": 9,
+    "top_path": "directed_by^-1",
+    "top_path_share": 0.3333333333333333
+   },
+   "actor_to_movie_to_director": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 2.25,
+    "n": 12,
+    "top_path": "starred_actors^-1 > release_year > release_year^-1",
+    "top_path_share": 0.25
+   },
+   "actor_to_movie_to_genre": {
+    "exact": 0.16666666666666666,
+    "f1": 0.16666666666666666,
+    "path_acc": 0.16666666666666666,
+    "path_len": 1.9166666666666667,
+    "n": 12,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.3333333333333333
+   },
+   "actor_to_movie_to_year": {
+    "exact": 0.25,
+    "f1": 0.25,
+    "path_acc": 0.25,
+    "path_len": 2.25,
+    "n": 12,
+    "top_path": "starred_actors^-1 > release_year",
+    "top_path_share": 0.25
+   },
+   "actor_to_movie_to_actor": {
+    "exact": 0.08333333333333333,
+    "f1": 0.08333333333333333,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.25,
+    "n": 12,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_director_to_movie": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.8888888888888888,
+    "n": 9,
+    "top_path": "directed_by",
+    "top_path_share": 0.3333333333333333
+   },
+   "movie_to_actor_to_movie": {
+    "exact": 0.0,
+    "f1": 0.029411764705882356,
+    "path_acc": 0.0,
+    "path_len": 1.75,
+    "n": 12,
+    "top_path": "has_genre",
+    "top_path_share": 0.25
+   },
+   "movie_to_director_to_movie_to_actor": {
+    "exact": 0.0,
+    "f1": 0.058333333333333334,
+    "path_acc": 0.0,
+    "path_len": 1.3333333333333333,
+    "n": 9,
+    "top_path": "written_by",
+    "top_path_share": 0.2222222222222222
+   },
+   "movie_to_director_to_movie_to_genre": {
+    "exact": 0.0,
+    "f1": 0.044444444444444446,
+    "path_acc": 0.0,
+    "path_len": 2.2222222222222223,
+    "n": 9,
+    "top_path": "directed_by",
+    "top_path_share": 0.2222222222222222
+   },
+   "movie_to_director_to_movie_to_year": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 2.111111111111111,
+    "n": 9,
+    "top_path": "release_year",
+    "top_path_share": 0.3333333333333333
+   },
+   "movie_to_actor_to_movie_to_director": {
+    "exact": 0.0,
+    "f1": 0.06795693320570136,
+    "path_acc": 0.0,
+    "path_len": 2.5,
+    "n": 12,
+    "top_path": "has_genre > has_genre^-1 > directed_by",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_actor_to_movie_to_genre": {
+    "exact": 0.0,
+    "f1": 0.023809523809523808,
+    "path_acc": 0.0,
+    "path_len": 1.75,
+    "n": 12,
+    "top_path": "has_genre",
+    "top_path_share": 0.25
+   },
+   "movie_to_actor_to_movie_to_year": {
+    "exact": 0.0,
+    "f1": 0.018518518518518517,
+    "path_acc": 0.0,
+    "path_len": 1.6666666666666667,
+    "n": 12,
+    "top_path": "written_by",
+    "top_path_share": 0.25
+   }
+  }
+ },
+ "test": {
+  "summary": {
+   "all": {
+    "exact": 0.06349206349206349,
+    "f1": 0.0838468939623436,
+    "path_acc": 0.051587301587301584,
+    "path_len": 2.007936507936508,
+    "n": 504
+   },
+   "hop1": {
+    "exact": 0.09090909090909091,
+    "f1": 0.12342613636804992,
+    "path_acc": 0.06417112299465241,
+    "path_len": 1.9839572192513368,
+    "n": 187
+   },
+   "hop2": {
+    "exact": 0.06701030927835051,
+    "f1": 0.06701030927835051,
+    "path_acc": 0.061855670103092786,
+    "path_len": 2.11340206185567,
+    "n": 194
+   },
+   "hop3": {
+    "exact": 0.016260162601626018,
+    "f1": 0.0502288378552507,
+    "path_acc": 0.016260162601626018,
+    "path_len": 1.8780487804878048,
+    "n": 123
+   }
+  },
+  "by_type": {
+   "movie_to_director": {
+    "exact": 0.041666666666666664,
+    "f1": 0.049999999999999996,
+    "path_acc": 0.0,
+    "path_len": 1.6666666666666667,
+    "n": 24,
+    "top_path": "written_by",
+    "top_path_share": 0.25
+   },
+   "movie_to_writer": {
+    "exact": 0.041666666666666664,
+    "f1": 0.0697463768115942,
+    "path_acc": 0.041666666666666664,
+    "path_len": 2.0833333333333335,
+    "n": 24,
+    "top_path": "written_by > written_by^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "movie_to_actor": {
+    "exact": 0.041666666666666664,
+    "f1": 0.041666666666666664,
+    "path_acc": 0.041666666666666664,
+    "path_len": 1.75,
+    "n": 24,
+    "top_path": "written_by",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_genre": {
+    "exact": 0.08333333333333333,
+    "f1": 0.1111111111111111,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "release_year",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_year": {
+    "exact": 0.041666666666666664,
+    "f1": 0.041666666666666664,
+    "path_acc": 0.041666666666666664,
+    "path_len": 1.7916666666666667,
+    "n": 24,
+    "top_path": "starred_actors",
+    "top_path_share": 0.20833333333333334
+   },
+   "director_to_movie": {
+    "exact": 0.15789473684210525,
+    "f1": 0.16064236593566164,
+    "path_acc": 0.05263157894736842,
+    "path_len": 2.1578947368421053,
+    "n": 19,
+    "top_path": "directed_by^-1 > written_by",
+    "top_path_share": 0.21052631578947367
+   },
+   "writer_to_movie": {
+    "exact": 0.125,
+    "f1": 0.25164241622574957,
+    "path_acc": 0.041666666666666664,
+    "path_len": 2.4583333333333335,
+    "n": 24,
+    "top_path": "written_by^-1 > release_year > release_year^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "actor_to_movie": {
+    "exact": 0.20833333333333334,
+    "f1": 0.2686868686868687,
+    "path_acc": 0.20833333333333334,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "starred_actors^-1 > written_by",
+    "top_path_share": 0.20833333333333334
+   },
+   "director_to_movie_to_actor": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 2.210526315789474,
+    "n": 19,
+    "top_path": "directed_by^-1",
+    "top_path_share": 0.21052631578947367
+   },
+   "director_to_movie_to_genre": {
+    "exact": 0.05263157894736842,
+    "f1": 0.05263157894736842,
+    "path_acc": 0.05263157894736842,
+    "path_len": 2.3157894736842106,
+    "n": 19,
+    "top_path": "directed_by^-1 > has_genre > has_genre^-1",
+    "top_path_share": 0.2631578947368421
+   },
+   "director_to_movie_to_year": {
+    "exact": 0.10526315789473684,
+    "f1": 0.10526315789473684,
+    "path_acc": 0.10526315789473684,
+    "path_len": 2.0526315789473686,
+    "n": 19,
+    "top_path": "directed_by^-1",
+    "top_path_share": 0.2631578947368421
+   },
+   "actor_to_movie_to_director": {
+    "exact": 0.125,
+    "f1": 0.125,
+    "path_acc": 0.08333333333333333,
+    "path_len": 1.9583333333333333,
+    "n": 24,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "actor_to_movie_to_genre": {
+    "exact": 0.08333333333333333,
+    "f1": 0.08333333333333333,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.2916666666666665,
+    "n": 24,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.16666666666666666
+   },
+   "actor_to_movie_to_year": {
+    "exact": 0.08333333333333333,
+    "f1": 0.08333333333333333,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.1666666666666665,
+    "n": 24,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.16666666666666666
+   },
+   "actor_to_movie_to_actor": {
+    "exact": 0.125,
+    "f1": 0.125,
+    "path_acc": 0.125,
+    "path_len": 2.375,
+    "n": 24,
+    "top_path": "starred_actors^-1 > directed_by > directed_by^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "movie_to_director_to_movie": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.7058823529411764,
+    "n": 17,
+    "top_path": "has_genre",
+    "top_path_share": 0.17647058823529413
+   },
+   "movie_to_actor_to_movie": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.875,
+    "n": 24,
+    "top_path": "release_year",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_director_to_movie_to_actor": {
+    "exact": 0.058823529411764705,
+    "f1": 0.058823529411764705,
+    "path_acc": 0.058823529411764705,
+    "path_len": 1.8235294117647058,
+    "n": 17,
+    "top_path": "has_genre",
+    "top_path_share": 0.17647058823529413
+   },
+   "movie_to_director_to_movie_to_genre": {
+    "exact": 0.0,
+    "f1": 0.0697308883067397,
+    "path_acc": 0.0,
+    "path_len": 1.8235294117647058,
+    "n": 17,
+    "top_path": "starred_actors",
+    "top_path_share": 0.23529411764705882
+   },
+   "movie_to_director_to_movie_to_year": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.7647058823529411,
+    "n": 17,
+    "top_path": "release_year",
+    "top_path_share": 0.29411764705882354
+   },
+   "movie_to_actor_to_movie_to_director": {
+    "exact": 0.0,
+    "f1": 0.045668257181415074,
+    "path_acc": 0.0,
+    "path_len": 1.7916666666666667,
+    "n": 24,
+    "top_path": "directed_by",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_actor_to_movie_to_genre": {
+    "exact": 0.0,
+    "f1": 0.06180555555555556,
+    "path_acc": 0.0,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "directed_by",
+    "top_path_share": 0.20833333333333334
+   },
+   "movie_to_actor_to_movie_to_year": {
+    "exact": 0.041666666666666664,
+    "f1": 0.05888960205391528,
+    "path_acc": 0.041666666666666664,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "written_by > written_by^-1",
+    "top_path_share": 0.16666666666666666
+   }
+  }
+ },
+ "test_new": {
+  "summary": {
+   "all": {
+    "exact": 0.06349206349206349,
+    "f1": 0.0838468939623436,
+    "path_acc": 0.051587301587301584,
+    "path_len": 2.007936507936508,
+    "n": 504
+   },
+   "hop1": {
+    "exact": 0.09090909090909091,
+    "f1": 0.12342613636804992,
+    "path_acc": 0.06417112299465241,
+    "path_len": 1.9839572192513368,
+    "n": 187
+   },
+   "hop2": {
+    "exact": 0.06701030927835051,
+    "f1": 0.06701030927835051,
+    "path_acc": 0.061855670103092786,
+    "path_len": 2.11340206185567,
+    "n": 194
+   },
+   "hop3": {
+    "exact": 0.016260162601626018,
+    "f1": 0.0502288378552507,
+    "path_acc": 0.016260162601626018,
+    "path_len": 1.8780487804878048,
+    "n": 123
+   }
+  },
+  "by_type": {
+   "movie_to_director": {
+    "exact": 0.041666666666666664,
+    "f1": 0.049999999999999996,
+    "path_acc": 0.0,
+    "path_len": 1.6666666666666667,
+    "n": 24,
+    "top_path": "written_by",
+    "top_path_share": 0.25
+   },
+   "movie_to_writer": {
+    "exact": 0.041666666666666664,
+    "f1": 0.0697463768115942,
+    "path_acc": 0.041666666666666664,
+    "path_len": 2.0833333333333335,
+    "n": 24,
+    "top_path": "written_by > written_by^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "movie_to_actor": {
+    "exact": 0.041666666666666664,
+    "f1": 0.041666666666666664,
+    "path_acc": 0.041666666666666664,
+    "path_len": 1.75,
+    "n": 24,
+    "top_path": "written_by",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_genre": {
+    "exact": 0.08333333333333333,
+    "f1": 0.1111111111111111,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "release_year",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_year": {
+    "exact": 0.041666666666666664,
+    "f1": 0.041666666666666664,
+    "path_acc": 0.041666666666666664,
+    "path_len": 1.7916666666666667,
+    "n": 24,
+    "top_path": "starred_actors",
+    "top_path_share": 0.20833333333333334
+   },
+   "director_to_movie": {
+    "exact": 0.15789473684210525,
+    "f1": 0.16064236593566164,
+    "path_acc": 0.05263157894736842,
+    "path_len": 2.1578947368421053,
+    "n": 19,
+    "top_path": "directed_by^-1 > written_by",
+    "top_path_share": 0.21052631578947367
+   },
+   "writer_to_movie": {
+    "exact": 0.125,
+    "f1": 0.25164241622574957,
+    "path_acc": 0.041666666666666664,
+    "path_len": 2.4583333333333335,
+    "n": 24,
+    "top_path": "written_by^-1 > release_year > release_year^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "actor_to_movie": {
+    "exact": 0.20833333333333334,
+    "f1": 0.2686868686868687,
+    "path_acc": 0.20833333333333334,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "starred_actors^-1 > written_by",
+    "top_path_share": 0.20833333333333334
+   },
+   "director_to_movie_to_actor": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 2.210526315789474,
+    "n": 19,
+    "top_path": "directed_by^-1",
+    "top_path_share": 0.21052631578947367
+   },
+   "director_to_movie_to_genre": {
+    "exact": 0.05263157894736842,
+    "f1": 0.05263157894736842,
+    "path_acc": 0.05263157894736842,
+    "path_len": 2.3157894736842106,
+    "n": 19,
+    "top_path": "directed_by^-1 > has_genre > has_genre^-1",
+    "top_path_share": 0.2631578947368421
+   },
+   "director_to_movie_to_year": {
+    "exact": 0.10526315789473684,
+    "f1": 0.10526315789473684,
+    "path_acc": 0.10526315789473684,
+    "path_len": 2.0526315789473686,
+    "n": 19,
+    "top_path": "directed_by^-1",
+    "top_path_share": 0.2631578947368421
+   },
+   "actor_to_movie_to_director": {
+    "exact": 0.125,
+    "f1": 0.125,
+    "path_acc": 0.08333333333333333,
+    "path_len": 1.9583333333333333,
+    "n": 24,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "actor_to_movie_to_genre": {
+    "exact": 0.08333333333333333,
+    "f1": 0.08333333333333333,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.2916666666666665,
+    "n": 24,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.16666666666666666
+   },
+   "actor_to_movie_to_year": {
+    "exact": 0.08333333333333333,
+    "f1": 0.08333333333333333,
+    "path_acc": 0.08333333333333333,
+    "path_len": 2.1666666666666665,
+    "n": 24,
+    "top_path": "starred_actors^-1",
+    "top_path_share": 0.16666666666666666
+   },
+   "actor_to_movie_to_actor": {
+    "exact": 0.125,
+    "f1": 0.125,
+    "path_acc": 0.125,
+    "path_len": 2.375,
+    "n": 24,
+    "top_path": "starred_actors^-1 > directed_by > directed_by^-1",
+    "top_path_share": 0.20833333333333334
+   },
+   "movie_to_director_to_movie": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.7058823529411764,
+    "n": 17,
+    "top_path": "has_genre",
+    "top_path_share": 0.17647058823529413
+   },
+   "movie_to_actor_to_movie": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.875,
+    "n": 24,
+    "top_path": "release_year",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_director_to_movie_to_actor": {
+    "exact": 0.058823529411764705,
+    "f1": 0.058823529411764705,
+    "path_acc": 0.058823529411764705,
+    "path_len": 1.8235294117647058,
+    "n": 17,
+    "top_path": "has_genre",
+    "top_path_share": 0.17647058823529413
+   },
+   "movie_to_director_to_movie_to_genre": {
+    "exact": 0.0,
+    "f1": 0.0697308883067397,
+    "path_acc": 0.0,
+    "path_len": 1.8235294117647058,
+    "n": 17,
+    "top_path": "starred_actors",
+    "top_path_share": 0.23529411764705882
+   },
+   "movie_to_director_to_movie_to_year": {
+    "exact": 0.0,
+    "f1": 0.0,
+    "path_acc": 0.0,
+    "path_len": 1.7647058823529411,
+    "n": 17,
+    "top_path": "release_year",
+    "top_path_share": 0.29411764705882354
+   },
+   "movie_to_actor_to_movie_to_director": {
+    "exact": 0.0,
+    "f1": 0.045668257181415074,
+    "path_acc": 0.0,
+    "path_len": 1.7916666666666667,
+    "n": 24,
+    "top_path": "directed_by",
+    "top_path_share": 0.16666666666666666
+   },
+   "movie_to_actor_to_movie_to_genre": {
+    "exact": 0.0,
+    "f1": 0.06180555555555556,
+    "path_acc": 0.0,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "directed_by",
+    "top_path_share": 0.20833333333333334
+   },
+   "movie_to_actor_to_movie_to_year": {
+    "exact": 0.041666666666666664,
+    "f1": 0.05888960205391528,
+    "path_acc": 0.041666666666666664,
+    "path_len": 2.0,
+    "n": 24,
+    "top_path": "written_by > written_by^-1",
+    "top_path_share": 0.16666666666666666
+   }
+  }
+ }
+}
