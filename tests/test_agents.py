@@ -7,6 +7,7 @@ import torch
 
 from kgpath.agents import DQNAgent, QLearningAgent, ReinforceAgent, make_agent
 from kgpath.agents.common import encode_state, linear_epsilon, state_dim
+from kgpath.env import KGPathEnv
 from kgpath.evaluate import evaluate
 
 
@@ -111,10 +112,15 @@ def test_reinforce_never_samples_masked_actions():
 
 
 # ---------------------------------------------------------------- 실제로 배우는지 (장난감 KG)
-@pytest.mark.parametrize("algo, episodes, hparams", [
-    ("q_learning", 600, {}), ("dqn", 1500, {}), ("reinforce", 3000, {"lr": 0.005})])   # 짧은 예산에 맞춰 lr만 키움
-def test_agents_solve_the_toy_problem(toy, algo, episodes, hparams):
+# REINFORCE만 exact 보상으로 확인한다. 기본 보상(F1)에서는 3홉 질문에 부분 점수(F1 0.67)를 주는 틀린 경로에 정책이
+# 먼저 굳는 시드가 있다. lr=0.005로 시드 24개를 돌렸을 때 4개가 3,000 에피소드 뒤에도 네 질문을 다 맞히지 못했고,
+# 1개는 10,000 에피소드 뒤에도 그랬다. 부분 점수가 없는 exact 보상에서는 시드 20개가 모두 6,000 에피소드 뒤에
+# 네 질문을 다 맞혔다. 짧은 예산에 맞춰 lr도 키웠다.
+@pytest.mark.parametrize("algo, episodes, reward_type, hparams", [
+    ("q_learning", 600, "f1", {}), ("dqn", 1500, "f1", {}), ("reinforce", 6000, "exact", {"lr": 0.005})])
+def test_agents_solve_the_toy_problem(toy, algo, episodes, reward_type, hparams):
     kg, env = toy
+    env = KGPathEnv(kg, env.questions, env.encoder, reward=reward_type)
     agent = make_agent(algo, env, seed=0, **hparams)
     env.reset(seed=0)
     for episode in range(1, episodes + 1):

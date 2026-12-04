@@ -28,12 +28,18 @@
 
 ## 실행 방법
 
-Python 3.10 이상에서 동작합니다. GPU는 필요 없습니다.
+Python 3.9 이상에서 동작합니다(3.9와 3.13에서 확인). GPU는 필요 없습니다.
 
 ```bash
+git clone https://github.com/yoojeong123/kg-path-rl.git
+cd kg-path-rl
+
+# 가상환경을 만들어 그 안에 설치합니다. 가상환경을 켠 터미널에서는 pip, python, pytest가 모두 이 환경의 것으로 실행됩니다.
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 
-# 1) 테스트: 환경 규칙, 데이터, 갱신식을 검증합니다 (33개, 약 10초)
+# 1) 테스트: 환경 규칙, 데이터, 갱신식을 검증합니다 (33개, 약 15초)
 pytest -q
 
 # 2) 학습된 모델로 질문에 답해 보기 (토픽 엔티티는 [대괄호]로 표시)
@@ -48,6 +54,8 @@ python scripts/train.py --algo reinforce --reward exact --set entropy_coef=0.05
 python scripts/run_experiments.py
 python scripts/analyze.py
 ```
+
+Windows에서는 `python3` 대신 `python`, `source .venv/bin/activate` 대신 `.venv\Scripts\activate` 를 씁니다. 가상환경 없이 `pip3`로 설치했다면 `pytest`는 `python3 -m pytest`로, `python`은 `python3`로 바꿔 실행합니다.
 
 데모 출력 예시:
 
